@@ -12,7 +12,7 @@ const nav = [
   { href: 'partners/', label: 'Partners' },
 ];
 const isActive = (h: string) => path.startsWith(url(h));
-const fullTitle = ft ?? (title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} · MAIT`);
+const fullTitle = ft ?? (title === 'MAIT' ? 'MAIT (Making AI Trustworthy): AI veilig uitproberen' : `${title} · MAIT (Making AI Trustworthy)`);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -28,7 +28,7 @@ const fullTitle = ft ?? (title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${t
   <a class="skip" href="#inhoud">Naar de inhoud</a>
   <header class="site" lang="nl">
     <div class="wrap bar">
-      <a class="brand" href={url('')}>MAIT</a>
+      <a class="brand" href={url('')}>MAIT<small lang="en">Making AI Trustworthy</small></a>
       <nav aria-label="Hoofdmenu">
         <ul>
           {nav.map(n => (

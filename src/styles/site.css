@@ -85,3 +85,14 @@ sup.cite a{text-decoration:none;padding:0 .08em}
 .learn b{color:var(--ink)}
 .card .btn{margin-top:.4rem;margin-right:.4rem}
 .three .card h3 .e{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+
+.brand{display:inline-flex;align-items:baseline;gap:.6rem}
+.brand small{font-weight:500;font-size:.8rem;letter-spacing:0;color:var(--muted);display:none}
+@media (min-width:900px){.brand small{display:inline}}
+.wordmark{margin:0 0 1rem;line-height:1.05}
+.wordmark .big{display:block;font-size:clamp(3.4rem,16vw,5.6rem);font-weight:800;letter-spacing:.04em}
+.wordmark .exp{display:block;font-size:clamp(1.15rem,5vw,1.6rem);font-weight:500;color:var(--muted)}
+.wordmark .exp b,.wordmark .big b{color:var(--accent);font-weight:800}
+.expl{font-size:1.05rem;margin:.2rem 0 1.2rem}
+.wordmark .big b{color:var(--ink)}
+.wordmark .big b:nth-child(2){color:var(--accent)}
