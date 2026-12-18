@@ -1,0 +1,13 @@
+---
+// Layout for the Markdown pages in src/pages/*.md
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="prose">
+    <p class="kicker">{frontmatter.kicker}</p>
+    <h1>{frontmatter.title}</h1>
+    {frontmatter.lead && <p class="lead">{frontmatter.lead}</p>}
+    <slot />
+  </article>
+</Base>

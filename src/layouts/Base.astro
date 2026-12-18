@@ -1,0 +1,53 @@
+---
+import { url } from '../lib/url';
+import '../styles/site.css';
+
+interface Props { title: string; description?: string; }
+const { title, description = 'MAIT (Making AI Trustworthy): een onafhankelijke plek in Nederland om AI veilig uit te proberen. Stichting in oprichting.' } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: 'wat-we-doen/', label: 'Wat we doen' },
+  { href: 'werkwijze/', label: 'Werkwijze' },
+  { href: 'doe-mee/', label: 'Doe mee' },
+  { href: 'partners/', label: 'Partners' },
+];
+const isActive = (h: string) => path.startsWith(url(h));
+const fullTitle = title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} · MAIT`;
+---
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href={url('')}>MAIT</a>
+      <nav aria-label="Hoofdmenu">
+        <ul>
+          {nav.map(n => (
+            <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+          <li><a href={url('pitch/')} hreflang="en" lang="en">Pitch (EN)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="inhoud" class="wrap">
+    <slot />
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p><strong>MAIT</strong> (Making AI Trustworthy) is een stichting in oprichting. Er is nog geen bestuur, KvK-nummer of ANBI-status.</p>
+      <p>Deze website gebruikt geen cookies, geen tracking en geen scripts of lettertypen van anderen. Onze hosting (GitHub) kan zelf technische gegevens bewaren, zoals IP-adressen.</p>
+      <p><a href={url('pitch/')} hreflang="en" lang="en">Read the pitch in English</a></p>
+    </div>
+  </footer>
+</body>
+</html>

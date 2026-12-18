@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const doors = [
+  { href: 'doe-mee/#ondernemers', title: 'Voor ondernemers', text: 'Heb je een vraag over AI in je bedrijf? Neem hem mee naar een proefavond.' },
+  { href: 'doe-mee/#bewoners', title: 'Voor bewoners', text: 'Nieuwsgierig of ongerust over AI? Kom langs. Het is gratis, je hoeft niets te weten.' },
+  { href: 'doe-mee/#vrijwilligers', title: 'Doe mee', text: 'Hacker of maker? Help ons AI te bouwen, te testen en aan te vallen.' },
+  { href: 'partners/', title: 'Partners', text: 'Gemeente, fonds of organisatie? Lees waarom dit nodig is en hoe we beginnen.' },
+];
+---
+<Base title="MAIT">
+  <p class="kicker">MAIT · Making AI Trustworthy · stichting in oprichting</p>
+  <h1>Hier probeer je AI veilig uit. Eerlijk en in het openbaar.</h1>
+  <p class="lead">MAIT wordt een onafhankelijke plek in Nederland waar kleine bedrijven en bewoners AI kunnen uitproberen en zien wat het wel en niet kan.</p>
+
+  <ul class="doors" aria-label="Kies waar je voor komt">
+    {doors.map(d => (
+      <li class="door"><a href={url(d.href)}><strong>{d.title}</strong><span>{d.text}</span></a></li>
+    ))}
+  </ul>
+
+  <h2>Waarom? Een verhaal over een stemcomputer</h2>
+  <div class="story">
+    <p>In 2006 gebruikten negen van de tien Nederlandse kiezers dezelfde stemcomputer. Hackers lieten zien dat je er ook op kon schaken, en dat iemand met korte toegang de uitslag bijna spoorloos kon veranderen. Een jaar later kreeg de machine geen goedkeuring meer en ging Nederland terug naar papier en het rode potlood.</p>
+    <p><strong>Een paar nieuwsgierige mensen probeerden het gewoon en lieten iedereen het resultaat zien. Dat willen wij ook doen met AI.</strong></p>
+  </div>
+  <p>De bronnen staan in de <a href={url('pitch/')} hreflang="en" lang="en">pitch (in het Engels)</a>.</p>
+
+  <h2>Wat MAIT doet</h2>
+  <div class="cards">
+    <div class="card"><h3>Simulaties</h3><p>We bouwen een stukje van de echte wereld na, laten AI het werk doen en kijken of dat veilig en nuttig is. Eerst een gewone dag, daarna vallen we het aan. Alle mensen en bestanden zijn verzonnen.</p></div>
+    <div class="card"><h3>Spellen waarin mensen beslissen</h3><p>Spelers beslissen zelf in spannende scenario’s over AI. Je bent aanvaller, verdediger of ambtenaar die het moet oplossen.</p></div>
+    <div class="card"><h3>AI voor gewone mensen</h3><p>We draaien open AI-modellen op computers die een klein bedrijf kan kopen. We schrijven op hoe, zodat anderen het kunnen nadoen.</p></div>
+  </div>
+  <p style="margin-top:1rem"><a href={url('wat-we-doen/')}>Lees meer over wat we doen</a></p>
+
+  <h2>Je hoeft ons niet op ons woord te geloven</h2>
+  <p>Verkopers willen verkopen, en hackers zijn ook niet neutraal. Daarom kun je ons controleren:</p>
+  <ol>
+    <li>We maken vooraf openbaar hoe we testen.</li>
+    <li>Alle uitkomsten komen online, ook de slechte.</li>
+    <li>Iemand van buiten herhaalt een deel van onze tests.</li>
+    <li>We vermelden wie ons betaalt. Betalers beslissen niet over de uitkomst.</li>
+  </ol>
+  <p>We geven advies, geen certificaten. <a href={url('werkwijze/')}>Lees de werkwijze</a>.</p>
+
+  <h2>Waar staan we nu?</h2>
+  <p class="note"><strong>De proef is nog niet begonnen.</strong> Er zijn nog geen avonden gepland. Datum en plaats van de eerste avond: volgt binnenkort.</p>
+</Base>
