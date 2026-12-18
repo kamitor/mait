@@ -34,7 +34,7 @@ const fullTitle = ft ?? (title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${t
           {nav.map(n => (
             <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
           ))}
-          <li><a href={url('pitch/')} hreflang="en" lang="en" aria-current={path.startsWith(url('pitch/')) ? 'page' : undefined}>Pitch (EN)</a></li>
+          <li><a href={path.startsWith(url('pitch/')) && !path.startsWith(url('pitch/nl/')) ? url('pitch/') : url('pitch/nl/')} aria-current={path.startsWith(url('pitch/')) ? 'page' : undefined}>Pitch</a></li>
         </ul>
       </nav>
     </div>
