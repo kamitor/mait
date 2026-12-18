@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Refs from '../../components/Refs.astro';
+import { url } from '../../lib/url';
+---
+<Base lang="en" title="Pitch" fullTitle="MAIT: an AI testing hub for the people" description="MAIT (Making AI Trustworthy): an independent place in Dutch hackerspaces to try and test AI safely, for small companies and citizens.">
+  <p class="langswitch" lang="en">
+    <a href={url('')} hreflang="nl" lang="nl">← Terug naar de Nederlandse site</a>
+    <a href={url('pitch/nl/')} hreflang="nl" lang="nl">Deze pitch in het Nederlands</a>
+  </p>
+  <p class="kicker">MAIT · Making AI Trustworthy</p>
+  <h1>An AI testing hub for the people</h1>
+  <p class="lead">An independent place in Dutch hackerspaces where small companies and citizens can try AI safely, and see openly what it can and cannot do.</p>
+
+  <section class="summary" aria-labelledby="sum">
+    <h2 id="sum">In one minute</h2>
+    <dl>
+      <dt>The problem</dt>
+      <dd>More companies use AI, but small ones stay behind: 28.8% against 70.8% for large ones. Of the companies that considered AI but don't use it, 67.4% name a lack of expertise. We found no Dutch place that tests everyday AI for both small companies and citizens.</dd>
+      <dt>What MAIT does</dt>
+      <dd>Simulations (we let AI run a piece of the real world, then attack it), serious games, and AI for the people: open models on hardware a small business could buy, with the method written down and shared.</dd>
+      <dt>How we stay trustworthy</dt>
+      <dd>We publish how we test before we start. Every result goes online, also the bad ones. Someone from outside repeats part of our tests. We list who funds us, and funders do not decide the results. We give advice, not certificates.</dd>
+      <dt>The pilot and the stop rule</dt>
+      <dd>A six-month pilot in one hackerspace, plus some evenings at a place people trust. We stop, or join an existing hub, if the innovation hubs already offer this, if fewer than ten people or companies bring a question, or if our testers find nothing a standard automated test misses.</dd>
+    </dl>
+  </section>
+
+  <h2>Why: a few curious people can show everybody</h2>
+  <div class="story">
+    <p>In 2006, nine out of ten Dutch voters used the same voting computer. Hackers said it was just a computer and could also play chess. The man whose company sold it answered: "I would like to see that demonstrated." So they made it play chess. They also showed that someone with brief access could change the election result, almost without a trace.<sup><a href="#r1">1</a></sup></p>
+    <p>A year later the machines lost their approval and the Netherlands went back to paper and the red pencil.<sup><a href="#r2">2</a></sup> <strong>We want to do that with AI.</strong></p>
+  </div>
+
+  <h2>The gap</h2>
+  <div class="stats">
+    <div class="stat"><b>32.5%</b><span>of EU companies (10+ staff) used AI in 2026, up from 20.0%</span></div>
+    <div class="stat"><b>28.8% vs 70.8%</b><span>small vs large companies using AI</span></div>
+    <div class="stat"><b>67.4%</b><span>of companies that considered AI but don't use it name lack of expertise</span></div>
+  </div>
+  <p>Source: Eurostat.<sup><a href="#r3">3</a></sup> The EU has regulatory sandboxes (for AI providers) and Digital Innovation Hubs (for companies and public bodies). In a short search we found no Dutch place that tests everyday AI tools for both small companies <em>and</em> citizens.</p>
+
+  <h2>What MAIT does</h2>
+  <div class="cards">
+    <div class="card"><h3>1. Simulations</h3><p>We copy a piece of the real world, let AI run it, and test whether it is safe and useful. First a normal day, then we attack it. All people and files are made up, so no real person can get hurt.</p>
+      <p><span class="pill">Hijack the Town: AI at the citizen desk</span><span class="pill">The Logistics Hub</span><span class="pill">The Truck Factory</span></p></div>
+    <div class="card"><h3>2. Serious games</h3><p>In the games people decide. Players run fail and doom scenarios, like the beer game,<sup><a href="#r4">4</a></sup> as card games or a Dungeons &amp; Dragons-style adventure, starting with Europe 2031.<sup><a href="#r5">5</a></sup> Be the attacker, the defender or the official who has to solve it.</p></div>
+    <div class="card"><h3>3. AI for the people</h3><p>We run advanced open models on hardware a small business could buy, write down how, and share it. A baker can bring a real question and get clear advice: what works, where it breaks, and where you shouldn't use it.</p></div>
+  </div>
+
+  <h2>How we work: trust, but verify</h2>
+  <p>The seller wants to sell, and hackers are not neutral either. So nobody should have to trust us blindly:</p>
+  <ul>
+    <li>We publish how we test <strong>before</strong> we start.</li>
+    <li>Every result goes online, also the bad ones. Security holes follow once they are fixed; visitors' questions stay private.</li>
+    <li>Someone from outside the hackerspace repeats part of our tests, and we publish the seller's reply.</li>
+    <li>We list who funds us. Funders and the hackerspace do not decide the results.</li>
+  </ul>
+  <p>We give advice, not certificates.</p>
+
+  <h2>Start small</h2>
+  <p>A six-month pilot in one hackerspace, with only the citizen desk, plus some evenings at a place people already trust, such as a library. The Repair Café also started with one location in Amsterdam in 2009; now there are thousands.<sup><a href="#r6">6</a></sup></p>
+  <p><strong>We stop or join an existing hub if:</strong> the innovation hubs already offer this, fewer than ten people or companies bring a question to the pilot, or our testers find nothing a standard automated test misses.</p>
+
+  <p class="story" style="font-size:1.1rem">Europe has rules and innovation hubs. It also needs local places that openly show what AI can and cannot do, so companies can start without having to believe the seller, citizens are better protected, and Europe depends less on a few large vendors.</p>
+
+  <h2>How you can help</h2>
+  <div class="cards">
+    <div class="card"><h3>Hackers and volunteers</h3><p>Build simulations and attack them. Write down the open method so others can copy it.</p></div>
+    <div class="card"><h3>Hosts</h3><p>Offer a place for the pilot: a hackerspace for the six months, and a place people already trust, such as a library, for the evenings.</p></div>
+    <div class="card"><h3>Small businesses and residents</h3><p>Bring a real question to a pilot evening. Companies pay and residents come for free. The amounts are not set yet.</p></div>
+    <div class="card"><h3>Partners and funders</h3><p>Back the six-month pilot. You get no say in the results, and we list who funds us. Contact details follow.</p></div>
+  </div>
+  <div class="cta">
+    <p><strong>Want to take part?</strong> Start on our Dutch page "Doe mee". It shows how to join as a business, resident or volunteer.</p>
+    <p><a class="btn" href={url('doe-mee/')} hreflang="nl" lang="nl">Naar Doe mee</a></p>
+  </div>
+
+  <h2>Sources</h2>
+  <Refs />
+  <p class="refs">Based on the research proposal by Christiaan Verhoef for the SAIN AI Governance course, Utrecht, Q4 2026.</p>
+</Base>

@@ -2,8 +2,8 @@
 import { url } from '../lib/url';
 import '../styles/site.css';
 
-interface Props { title: string; description?: string; }
-const { title, description = 'MAIT (Making AI Trustworthy): een onafhankelijke plek in Nederland om AI veilig uit te proberen. Stichting in oprichting.' } = Astro.props;
+interface Props { title: string; description?: string; lang?: string; fullTitle?: string; }
+const { title, lang = 'nl', fullTitle: ft, description = 'MAIT (Making AI Trustworthy): een onafhankelijke plek in Nederland om AI veilig uit te proberen. Stichting in oprichting.' } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: 'wat-we-doen/', label: 'Wat we doen' },
@@ -12,10 +12,10 @@ const nav = [
   { href: 'partners/', label: 'Partners' },
 ];
 const isActive = (h: string) => path.startsWith(url(h));
-const fullTitle = title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} Â· MAIT`;
+const fullTitle = ft ?? (title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} Â· MAIT`);
 ---
 <!doctype html>
-<html lang="nl">
+<html lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@ const fullTitle = title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} Â
 </head>
 <body>
   <a class="skip" href="#inhoud">Naar de inhoud</a>
-  <header class="site">
+  <header class="site" lang="nl">
     <div class="wrap bar">
       <a class="brand" href={url('')}>MAIT</a>
       <nav aria-label="Hoofdmenu">
@@ -34,7 +34,7 @@ const fullTitle = title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} Â
           {nav.map(n => (
             <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
           ))}
-          <li><a href={url('pitch/')} hreflang="en" lang="en">Pitch (EN)</a></li>
+          <li><a href={url('pitch/')} hreflang="en" lang="en" aria-current={path.startsWith(url('pitch/')) ? 'page' : undefined}>Pitch (EN)</a></li>
         </ul>
       </nav>
     </div>
@@ -42,11 +42,11 @@ const fullTitle = title === 'MAIT' ? 'MAIT: AI veilig uitproberen' : `${title} Â
   <main id="inhoud" class="wrap">
     <slot />
   </main>
-  <footer class="site">
+  <footer class="site" lang="nl">
     <div class="wrap">
       <p><strong>MAIT</strong> (Making AI Trustworthy) is een stichting in oprichting. Er is nog geen bestuur, KvK-nummer of ANBI-status.</p>
       <p>Deze website gebruikt geen cookies, geen tracking en geen scripts of lettertypen van anderen. Onze hosting (GitHub) kan zelf technische gegevens bewaren, zoals IP-adressen.</p>
-      <p><a href={url('pitch/')} hreflang="en" lang="en">Read the pitch in English</a></p>
+      <p><a href={url('pitch/')} hreflang="en" lang="en">Read the pitch in English</a> Â· <a href={url('pitch/nl/')}>Pitch in het Nederlands</a></p>
     </div>
   </footer>
 </body>

@@ -18,7 +18,7 @@ Steeds meer bedrijven gebruiken AI, maar kleine bedrijven blijven achter.
 <div class="stat"><b>67,4%</b><span>van de bedrijven die AI overwogen maar het niet gebruiken, noemt gebrek aan kennis</span></div>
 </div>
 
-Bron: Eurostat, 2026. Nederland deelt de eerste plaats (58,8%). Ongeveer een derde van de mensen van 16 tot 74 jaar gebruikte in 2025 generatieve AI. Alle bronnen staan in de [pitch (Engels)](../pitch/).
+Bron: Eurostat, 2026. Nederland deelt de eerste plaats (58,8%). Ongeveer een derde van de mensen van 16 tot 74 jaar gebruikte in 2025 generatieve AI. Alle bronnen staan in de [pitch](../pitch/nl/).
 
 Volgens de AI-verordening moeten bedrijven die AI gebruiken hun personeel helpen om er goed mee om te gaan, en moeten de Europese Commissie en de lidstaten vooral kleine bedrijven daarbij helpen.
 
@@ -87,4 +87,4 @@ Wil je meedenken, een plek of ervaring aanbieden, of een intentieverklaring teke
 
 <p class="note"><strong>Contact: volgt binnenkort.</strong> De initiatiefnemer is Christiaan Verhoef. Het contactkanaal wordt nog gekozen.</p>
 
-De volledige onderbouwing met bronnen staat in de [pitch (Engels)](../pitch/).
+De volledige onderbouwing met bronnen staat in de [pitch](../pitch/nl/).
