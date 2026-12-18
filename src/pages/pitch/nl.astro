@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Refs from '../../components/Refs.astro';
+import Cite from '../../components/Cite.astro';
 import { url } from '../../lib/url';
 ---
 <Base title="Pitch" fullTitle="MAIT: een AI-testplek voor gewone mensen" description="MAIT (Making AI Trustworthy): een onafhankelijke plek in Nederlandse hackerspaces om AI veilig uit te proberen, voor kleine bedrijven en bewoners.">
@@ -28,8 +29,8 @@ import { url } from '../../lib/url';
 
   <h2>Waarom: een paar nieuwsgierige mensen kunnen iedereen iets laten zien</h2>
   <div class="story">
-    <p>In 2006 gebruikten negen van de tien Nederlandse kiezers dezelfde stemcomputer. Hackers zeiden dat het gewoon een computer was, waarop je ook kon schaken. De man van het bedrijf dat hem verkocht antwoordde: "Dat zou ik graag willen zien." Dus lieten ze hem schaken. Ze lieten ook zien dat iemand met korte toegang de uitslag bijna spoorloos kon veranderen.<sup><a href="#r1">1</a></sup></p>
-    <p>Een jaar later kreeg de machine geen goedkeuring meer en ging Nederland terug naar papier en het rode potlood.<sup><a href="#r2">2</a></sup> <strong>Dat willen wij doen met AI.</strong></p>
+    <p>In 2006 gebruikten negen van de tien Nederlandse kiezers dezelfde stemcomputer. Hackers zeiden dat het gewoon een computer was, waarop je ook kon schaken. De man van het bedrijf dat hem verkocht antwoordde: "Dat zou ik graag willen zien." Dus lieten ze hem schaken. Ze lieten ook zien dat iemand met korte toegang de uitslag bijna spoorloos kon veranderen.<Cite ids={['gonggrijp-2007']} /></p>
+    <p>Een jaar later kreeg de machine geen goedkeuring meer en ging Nederland terug naar papier en het rode potlood.<Cite ids={['edri-2007']} /> <strong>Dat willen wij doen met AI.</strong></p>
   </div>
 
   <h2>De kloof</h2>
@@ -38,31 +39,40 @@ import { url } from '../../lib/url';
     <div class="stat"><b>28,8% tegen 70,8%</b><span>kleine tegen grote bedrijven die AI gebruiken</span></div>
     <div class="stat"><b>67,4%</b><span>van de bedrijven die AI overwogen maar het niet gebruiken, noemt gebrek aan kennis</span></div>
   </div>
-  <p>Bron: Eurostat.<sup><a href="#r3">3</a></sup> De EU heeft testomgevingen voor regelgeving (voor aanbieders van AI) en Digital Innovation Hubs (voor bedrijven en overheden). In een korte zoektocht vonden we geen Nederlandse plek die alledaagse AI-hulpmiddelen test voor zowel kleine bedrijven <em>als</em> bewoners.</p>
+  <p>Bron: Eurostat.<Cite ids={['eurostat-2026a', 'eurostat-2026b']} /> In 2025 gebruikte ongeveer een derde van de mensen van 16 tot 74 jaar generatieve AI.<Cite ids={['eurostat-2025']} /></p>
+  <h2>Wat er al is</h2>
+  <p>Volgens de AI-verordening moeten bedrijven die AI gebruiken hun personeel helpen om AI te begrijpen. De Europese Commissie en de lidstaten moeten die bedrijven daarbij helpen, vooral de kleine.<Cite ids={['reg-2024-1689', 'reg-2026-1744']} /> De EU heeft plekken om AI te testen:</p>
+  <ul>
+    <li><strong>Testomgevingen voor AI-regelgeving.</strong> Elke lidstaat moet er uiterlijk 2 augustus 2027 een hebben. Ze zijn bedoeld voor aanbieders van AI.<Cite ids={['reg-2024-1689', 'reg-2026-1744']} /></li>
+    <li><strong>Europese Digitale Innovatiehubs</strong> helpen bedrijven en overheden en bieden testen aan voordat je investeert. Op hun EU-pagina staan geen burgers.<Cite ids={['edih']} /></li>
+  </ul>
+  <p>Algorithm Audit, een Nederlandse non-profit, toetst AI voor organisaties en publiceert rapporten.<Cite ids={['algorithm-audit']} /> Een rapport voor de Nederlandse overheid stelt regionale AI-veiligheidscentra voor, maar dan voor bepaalde technieken.<Cite ids={['six-dijkstra-2026']} /> Rotterdam heeft een lab waar bewoners helpen om AI te beoordelen.<Cite ids={['rotterdam-2025']} /> In een korte zoektocht vonden we geen Nederlandse plek die alledaagse AI-hulpmiddelen test voor zowel kleine bedrijven <em>als</em> bewoners.</p>
 
   <h2>Wat MAIT doet</h2>
   <div class="cards">
     <div class="card"><h3>1. Simulaties</h3><p>We bouwen een stukje van de echte wereld na, laten AI het runnen en testen of het veilig en nuttig is. Eerst een gewone dag, daarna vallen we het aan. Alle mensen en bestanden zijn verzonnen, dus niemand kan echt last hebben.</p>
       <p><span class="pill">Hijack the Town: AI aan het burgerloket</span><span class="pill">The Logistics Hub</span><span class="pill">The Truck Factory</span></p></div>
-    <div class="card"><h3>2. Spellen waarin mensen beslissen</h3><p>In de spellen beslissen mensen zelf. Spelers spelen scenario’s waarin het misgaat, zoals in het bierspel,<sup><a href="#r4">4</a></sup> als kaartspel of als avontuur in de stijl van Dungeons &amp; Dragons. We beginnen met Europe 2031.<sup><a href="#r5">5</a></sup> Je bent aanvaller, verdediger of de ambtenaar die het moet oplossen.</p></div>
-    <div class="card"><h3>3. AI voor gewone mensen</h3><p>We draaien geavanceerde open modellen op computers die een klein bedrijf kan kopen. We schrijven op hoe en delen dat. Een bakker kan met een echte vraag komen en krijgt duidelijk advies: wat werkt, waar het misgaat en waar je AI beter niet gebruikt.</p></div>
+    <div class="card"><h3>2. Spellen waarin mensen beslissen</h3><p>In de spellen beslissen mensen zelf. Spelers spelen scenario’s waarin het misgaat, zoals in het bierspel,<Cite ids={['sterman-1989']} /> als kaartspel of als avontuur in de stijl van Dungeons &amp; Dragons. We beginnen met Europe 2031.<Cite ids={['juijn-2026']} /> De makers van AI 2027 gebruikten ook ongeveer 25 tafeloefeningen voor hun scenario.<Cite ids={['kokotajlo-2025']} /> Je bent aanvaller, verdediger of de ambtenaar die het moet oplossen.</p></div>
+    <div class="card"><h3>3. AI voor gewone mensen</h3><p>We draaien geavanceerde open modellen op computers die een klein bedrijf kan kopen. We schrijven op hoe en delen dat. Een bakker kan met een echte vraag komen en krijgt duidelijk advies: wat werkt, waar het misgaat en waar je AI beter niet gebruikt.</p>
+      <p>Dat is voor ons ook wat hacken betekent. In een hackerspace repareren we een kapotte oude laptop, maar we gebruiken hem ook op een nieuwe manier. Bitlair, de hackerspace in Amersfoort, omschrijft het zo en geeft als voorbeeld een oude floppydrive die muziek speelt.<Cite ids={['bitlair-2013']} /></p></div>
   </div>
 
   <h2>Hoe we werken: trust, but verify</h2>
-  <p>De verkoper wil verkopen, en hackers zijn ook niet neutraal. Daarom hoeft niemand ons blind te vertrouwen:</p>
+  <p>Wie wil weten of een AI-hulpmiddel werkt, kan het aan de verkoper vragen, maar de verkoper wil verkopen. De innovatiehubs steunen het “AI first”-beleid van de EU: gebruik AI, maar weeg de risico’s.<Cite ids={['edih']} /> Hackers zijn ook niet neutraal, want de hackers die wij kennen zijn kritisch over AI. In 2011 schreven Nederlandse hackerorganisaties aan het parlement dat de overheid te weinig zelf naar haar IT-systemen keek en blind vertrouwde op wat bijvoorbeeld ontwikkelaars zeiden. Ze boden hulp aan.<Cite ids={['hulsman-2011']} /> Daarom hoeft niemand ons blind te vertrouwen:</p>
   <ul>
     <li>We maken <strong>vooraf</strong> openbaar hoe we testen.</li>
     <li>Elke uitkomst komt online, ook de slechte. Beveiligingsgaten volgen zodra ze zijn opgelost. Vragen van bezoekers blijven privé.</li>
     <li>Iemand van buiten de hackerspace herhaalt een deel van onze tests, en we publiceren het antwoord van de verkoper.</li>
     <li>We vermelden wie ons betaalt. Betalers en de hackerspace beslissen niet over de uitkomst.</li>
   </ul>
-  <p>We geven advies, geen certificaten.</p>
+  <p>We geven advies, geen certificaten. DIVD, een Nederlandse stichting van vrijwillige hackers, werkt al volgens een openbare gedragscode.<Cite ids={['divd']} /></p>
 
   <h2>Klein beginnen</h2>
-  <p>Een proef van zes maanden in één hackerspace, met alleen het burgerloket, plus enkele avonden op een plek die mensen al vertrouwen, zoals een bibliotheek. Ook het Repair Café begon op één plek in Amsterdam in 2009. Nu zijn er duizenden.<sup><a href="#r6">6</a></sup></p>
+  <p>Een proef van zes maanden in één hackerspace, met alleen het burgerloket, plus enkele avonden op een plek die mensen al vertrouwen, zoals een bibliotheek. Ook het Repair Café begon op één plek in Amsterdam in 2009. Nu zijn er duizenden.<Cite ids={['repair-cafe']} /></p>
   <p><strong>We stoppen, of sluiten ons aan bij een bestaande hub, als:</strong> de innovatiehubs dit al aanbieden, minder dan tien mensen of bedrijven een vraag meenemen naar de proef, of onze testers niets vinden wat een standaard geautomatiseerde test niet ook vindt.</p>
 
-  <p class="story" style="font-size:1.1rem">Europa heeft regels en innovatiehubs. Het heeft ook lokale plekken nodig die openlijk laten zien wat AI wel en niet kan. Dan kunnen bedrijven beginnen zonder de verkoper te hoeven geloven, zijn burgers beter beschermd en hangt Europa minder af van een paar grote leveranciers.</p>
+  <p class="story" style="font-size:1.1rem">Europa heeft regels en innovatiehubs. Het heeft ook lokale plekken nodig die openlijk laten zien wat AI wel en niet kan. Dan kunnen bedrijven beginnen zonder de verkoper te hoeven geloven, zijn burgers beter beschermd en hangt Europa minder af van een paar grote leveranciers. Afhankelijkheid van Amerikaanse techbedrijven is een van de problemen in Europe 2031.<Cite ids={['juijn-2026']} /></p>
+  <p>De ministeries die een nationaal instituut voor AI-veiligheid onderzoeken, brengen in het voorjaar van 2027 verslag uit.<Cite ids={['staatssecretaris-2026']} /> Zij zouden lokale hubs kunnen opnemen, en een gemeente zou de proef kunnen huisvesten.</p>
 
   <h2>Zo kun je helpen</h2>
   <div class="cards">
@@ -77,6 +87,6 @@ import { url } from '../../lib/url';
   </div>
 
   <h2>Bronnen</h2>
-  <Refs />
+  <Refs lang="nl" />
   <p class="refs">Gebaseerd op het onderzoeksvoorstel van Christiaan Verhoef voor de cursus SAIN AI Governance, Utrecht, Q4 2026. De titels van de bronnen zijn Engels.</p>
 </Base>

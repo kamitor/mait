@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Refs from '../../components/Refs.astro';
+import Cite from '../../components/Cite.astro';
 import { url } from '../../lib/url';
 ---
 <Base lang="en" title="Pitch" fullTitle="MAIT: an AI testing hub for the people" description="MAIT (Making AI Trustworthy): an independent place in Dutch hackerspaces to try and test AI safely, for small companies and citizens.">
@@ -28,8 +29,8 @@ import { url } from '../../lib/url';
 
   <h2>Why: a few curious people can show everybody</h2>
   <div class="story">
-    <p>In 2006, nine out of ten Dutch voters used the same voting computer. Hackers said it was just a computer and could also play chess. The man whose company sold it answered: "I would like to see that demonstrated." So they made it play chess. They also showed that someone with brief access could change the election result, almost without a trace.<sup><a href="#r1">1</a></sup></p>
-    <p>A year later the machines lost their approval and the Netherlands went back to paper and the red pencil.<sup><a href="#r2">2</a></sup> <strong>We want to do that with AI.</strong></p>
+    <p>In 2006, nine out of ten Dutch voters used the same voting computer. Hackers said it was just a computer and could also play chess. The man whose company sold it answered: "I would like to see that demonstrated." So they made it play chess. They also showed that someone with brief access could change the election result, almost without a trace.<Cite ids={['gonggrijp-2007']} /></p>
+    <p>A year later the machines lost their approval and the Netherlands went back to paper and the red pencil.<Cite ids={['edri-2007']} /> <strong>We want to do that with AI.</strong></p>
   </div>
 
   <h2>The gap</h2>
@@ -38,31 +39,40 @@ import { url } from '../../lib/url';
     <div class="stat"><b>28.8% vs 70.8%</b><span>small vs large companies using AI</span></div>
     <div class="stat"><b>67.4%</b><span>of companies that considered AI but don't use it name lack of expertise</span></div>
   </div>
-  <p>Source: Eurostat.<sup><a href="#r3">3</a></sup> The EU has regulatory sandboxes (for AI providers) and Digital Innovation Hubs (for companies and public bodies). In a short search we found no Dutch place that tests everyday AI tools for both small companies <em>and</em> citizens.</p>
+  <p>Source: Eurostat.<Cite ids={['eurostat-2026a', 'eurostat-2026b']} /> In 2025 about a third of people aged 16 to 74 used generative AI.<Cite ids={['eurostat-2025']} /></p>
+  <h2>What exists already</h2>
+  <p>Under the AI Act, companies that use AI must support their staff's AI literacy, and the Commission and member states must help them, small companies in particular.<Cite ids={['reg-2024-1689', 'reg-2026-1744']} /> The EU has places to test AI:</p>
+  <ul>
+    <li><strong>AI regulatory sandboxes.</strong> Every member state must have one by 2 August 2027, but they are meant for AI providers.<Cite ids={['reg-2024-1689', 'reg-2026-1744']} /></li>
+    <li><strong>European Digital Innovation Hubs</strong> help companies and public bodies, and offer testing before investing. Their EU page does not mention citizens.<Cite ids={['edih']} /></li>
+  </ul>
+  <p>Algorithm Audit, a Dutch non-profit, evaluates AI for organisations and publishes reports.<Cite ids={['algorithm-audit']} /> A report for the Dutch government suggests regional AI safety centres, but for specific technologies.<Cite ids={['six-dijkstra-2026']} /> Rotterdam has a lab where residents help assess AI.<Cite ids={['rotterdam-2025']} /> In a short search we found no Dutch place that tests everyday AI tools for both small companies <em>and</em> citizens.</p>
 
   <h2>What MAIT does</h2>
   <div class="cards">
     <div class="card"><h3>1. Simulations</h3><p>We copy a piece of the real world, let AI run it, and test whether it is safe and useful. First a normal day, then we attack it. All people and files are made up, so no real person can get hurt.</p>
       <p><span class="pill">Hijack the Town: AI at the citizen desk</span><span class="pill">The Logistics Hub</span><span class="pill">The Truck Factory</span></p></div>
-    <div class="card"><h3>2. Serious games</h3><p>In the games people decide. Players run fail and doom scenarios, like the beer game,<sup><a href="#r4">4</a></sup> as card games or a Dungeons &amp; Dragons-style adventure, starting with Europe 2031.<sup><a href="#r5">5</a></sup> Be the attacker, the defender or the official who has to solve it.</p></div>
-    <div class="card"><h3>3. AI for the people</h3><p>We run advanced open models on hardware a small business could buy, write down how, and share it. A baker can bring a real question and get clear advice: what works, where it breaks, and where you shouldn't use it.</p></div>
+    <div class="card"><h3>2. Serious games</h3><p>In the games people decide. Players run fail and doom scenarios, like the beer game,<Cite ids={['sterman-1989']} /> as card games or a Dungeons &amp; Dragons-style adventure, starting with Europe 2031.<Cite ids={['juijn-2026']} /> The authors of AI 2027 also used about 25 tabletop exercises to inform their scenario.<Cite ids={['kokotajlo-2025']} /> Be the attacker, the defender or the official who has to solve it.</p></div>
+    <div class="card"><h3>3. AI for the people</h3><p>We run advanced open models on hardware a small business could buy, write down how, and share it. A baker can bring a real question and get clear advice: what works, where it breaks, and where you shouldn't use it.</p>
+      <p>This is also what hacking means to us. In a hackerspace we repair a broken old laptop, but we also reuse it: we find other ways to use the same product. Bitlair, the hackerspace in Amersfoort, describes it the same way and gives the example of an old floppy drive that plays music.<Cite ids={['bitlair-2013']} /></p></div>
   </div>
 
   <h2>How we work: trust, but verify</h2>
-  <p>The seller wants to sell, and hackers are not neutral either. So nobody should have to trust us blindly:</p>
+  <p>People who want to know if an AI tool works can ask the seller, but the seller wants to sell. The innovation hubs support the EU's "AI first" policy: use AI, but weigh the risks.<Cite ids={['edih']} /> Hackers are not neutral either, because the ones we know are skeptical of AI. In 2011 Dutch hacker organisations wrote to parliament that the government looked too little at its IT systems themselves and blindly trusted what, for example, developers said. They offered to help.<Cite ids={['hulsman-2011']} /> So nobody should have to trust us blindly:</p>
   <ul>
     <li>We publish how we test <strong>before</strong> we start.</li>
     <li>Every result goes online, also the bad ones. Security holes follow once they are fixed; visitors' questions stay private.</li>
     <li>Someone from outside the hackerspace repeats part of our tests, and we publish the seller's reply.</li>
     <li>We list who funds us. Funders and the hackerspace do not decide the results.</li>
   </ul>
-  <p>We give advice, not certificates.</p>
+  <p>We give advice, not certificates. DIVD, a Dutch foundation run by volunteer hackers, already works under a public code of conduct.<Cite ids={['divd']} /></p>
 
   <h2>Start small</h2>
-  <p>A six-month pilot in one hackerspace, with only the citizen desk, plus some evenings at a place people already trust, such as a library. The Repair Café also started with one location in Amsterdam in 2009; now there are thousands.<sup><a href="#r6">6</a></sup></p>
+  <p>A six-month pilot in one hackerspace, with only the citizen desk, plus some evenings at a place people already trust, such as a library. The Repair Café also started with one location in Amsterdam in 2009; now there are thousands.<Cite ids={['repair-cafe']} /></p>
   <p><strong>We stop or join an existing hub if:</strong> the innovation hubs already offer this, fewer than ten people or companies bring a question to the pilot, or our testers find nothing a standard automated test misses.</p>
 
-  <p class="story" style="font-size:1.1rem">Europe has rules and innovation hubs. It also needs local places that openly show what AI can and cannot do, so companies can start without having to believe the seller, citizens are better protected, and Europe depends less on a few large vendors.</p>
+  <p class="story" style="font-size:1.1rem">Europe has rules and innovation hubs. It also needs local places that openly show what AI can and cannot do, so companies can start without having to believe the seller, citizens are better protected, and Europe depends less on a few large vendors. Dependence on American tech is one of the problems in Europe 2031.<Cite ids={['juijn-2026']} /></p>
+  <p>The ministries exploring a national AI safety institute report back in spring 2027.<Cite ids={['staatssecretaris-2026']} /> They could include local hubs, and a city could host the pilot.</p>
 
   <h2>How you can help</h2>
   <div class="cards">
@@ -77,6 +87,6 @@ import { url } from '../../lib/url';
   </div>
 
   <h2>Sources</h2>
-  <Refs />
+  <Refs lang="en" />
   <p class="refs">Based on the research proposal by Christiaan Verhoef for the SAIN AI Governance course, Utrecht, Q4 2026.</p>
 </Base>

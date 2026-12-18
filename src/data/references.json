@@ -1,0 +1,173 @@
+[
+ {
+  "id": "algorithm-audit",
+  "n": 1,
+  "short": "Algorithm Audit (n.d.)",
+  "title": "Algorithm Audit",
+  "url": "https://algorithmaudit.eu/",
+  "archive": "https://web.archive.org/web/20261218173427/https://algorithmaudit.eu/",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "bitlair-2013",
+  "n": 2,
+  "short": "Bitlair (2013)",
+  "title": "Bitlair.nl: Hackerspace in Amersfoort",
+  "url": "https://bitlair.nl/images/7/75/Bitlair-xs4all-stukje.pdf",
+  "archive": "https://web.archive.org/web/20261218173452/https://bitlair.nl/images/7/75/Bitlair-xs4all-stukje.pdf",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "divd",
+  "n": 3,
+  "short": "Dutch Institute for Vulnerability Disclosure (n.d.)",
+  "title": "Who we are",
+  "url": "https://www.divd.nl/who-we-are/",
+  "archive": "https://web.archive.org/web/20261208130207/https://www.divd.nl/who-we-are/",
+  "archived": "2026-12-08"
+ },
+ {
+  "id": "edih",
+  "n": 4,
+  "short": "European Commission (n.d.)",
+  "title": "European Digital Innovation Hubs. Shaping Europe’s digital future",
+  "url": "https://digital-strategy.ec.europa.eu/en/activities/edihs",
+  "archive": "https://web.archive.org/web/20250401030345/https://digital-strategy.ec.europa.eu/en/activities/edihs",
+  "archived": "2025-04-01"
+ },
+ {
+  "id": "edri-2007",
+  "n": 5,
+  "short": "European Digital Rights (2007)",
+  "title": "Electronic voting machines eliminated in the Netherlands",
+  "url": "https://edri.org/our-work/edrigramnumber5-20e-voting-machines-netherlands/",
+  "archive": "https://web.archive.org/web/20260930013004/https://edri.org/our-work/edrigramnumber5-20e-voting-machines-netherlands/",
+  "archived": "2026-09-30"
+ },
+ {
+  "id": "eurostat-2025",
+  "n": 6,
+  "short": "Eurostat (2025)",
+  "title": "32.7% of EU people used generative AI tools in 2025",
+  "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251216-3",
+  "archive": "https://web.archive.org/web/20261206162639/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251216-3",
+  "archived": "2026-12-06"
+ },
+ {
+  "id": "eurostat-2026a",
+  "n": 7,
+  "short": "Eurostat (2026a)",
+  "title": "1 in 3 EU businesses used AI in 2026",
+  "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+  "archive": "https://web.archive.org/web/20261216195114/https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+  "archived": "2026-12-16"
+ },
+ {
+  "id": "eurostat-2026b",
+  "n": 8,
+  "short": "Eurostat (2026b)",
+  "title": "Use of artificial intelligence in enterprises. Statistics Explained",
+  "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+  "archive": "https://web.archive.org/web/20261218121734/https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "rotterdam-2025",
+  "n": 9,
+  "short": "Gemeente Rotterdam (2025)",
+  "title": "Rotterdam opent Sociaal AI Lab: Open werkplaats voor verantwoorde en inclusieve technologie. Emerce",
+  "url": "https://www.emerce.nl/wire/rotterdam-opent-sociaal-ai-lab-open-werkplaats-verantwoorde-inclusieve-technologie",
+  "archive": "https://web.archive.org/web/20251126094327/https://www.emerce.nl/wire/rotterdam-opent-sociaal-ai-lab-open-werkplaats-verantwoorde-inclusieve-technologie",
+  "archived": "2025-11-26"
+ },
+ {
+  "id": "gonggrijp-2007",
+  "n": 10,
+  "short": "Gonggrijp & Hengeveld (2007)",
+  "title": "Studying the Nedap/Groenendaal ES3B voting computer: A computer security perspective",
+  "url": "https://static.usenix.org/events/evt07/tech/full_papers/gonggrijp/gonggrijp.pdf",
+  "archive": "https://web.archive.org/web/20120908174941/http://static.usenix.org/events/evt07/tech/full_papers/gonggrijp/gonggrijp.pdf",
+  "archived": "2012-09-08"
+ },
+ {
+  "id": "hulsman-2011",
+  "n": 11,
+  "short": "Hulsman (2011)",
+  "title": "Hackers laken ICT-beveiliging overheid. Computable",
+  "url": "https://www.computable.nl/2011/09/16/hackers-laken-ict-beveiliging-overheid-2/",
+  "archive": "https://web.archive.org/web/20250520135551/https://www.computable.nl/2011/09/16/hackers-laken-ict-beveiliging-overheid-2/",
+  "archived": "2025-05-20"
+ },
+ {
+  "id": "juijn-2026",
+  "n": 12,
+  "short": "Juijn et al. (2026)",
+  "title": "Europe 2031: What getting AI wrong means for us",
+  "url": "https://europe2031.ai/",
+  "archive": "https://web.archive.org/web/20261218173505/https://europe2031.ai/",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "kokotajlo-2025",
+  "n": 13,
+  "short": "Kokotajlo et al. (2025)",
+  "title": "AI 2027",
+  "url": "https://ai-2027.com/",
+  "archive": "https://web.archive.org/web/20261211170530/https://ai-2027.com/",
+  "archived": "2026-12-11"
+ },
+ {
+  "id": "reg-2024-1689",
+  "n": 14,
+  "short": "Regulation (EU) 2024/1689 (2024)",
+  "title": "Artificial Intelligence Act. Official Journal of the European Union, L, 2024/1689",
+  "url": "http://data.europa.eu/eli/reg/2024/1689/oj",
+  "archive": "https://web.archive.org/web/20261218173531/https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "reg-2026-1744",
+  "n": 15,
+  "short": "Regulation (EU) 2026/1744 (2026)",
+  "title": "Digital Omnibus on AI, amending Regulation (EU) 2024/1689. Official Journal of the European Union, L, 2026/1744",
+  "url": "http://data.europa.eu/eli/reg/2026/1744/oj",
+  "archive": "https://web.archive.org/web/20261213213116/https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+  "archived": "2026-12-13"
+ },
+ {
+  "id": "repair-cafe",
+  "n": 16,
+  "short": "Repair Café International (n.d.)",
+  "title": "About Repair Café",
+  "url": "https://www.repaircafe.org/en/about/",
+  "archive": "https://web.archive.org/web/20261218174603/https://www.repaircafe.org/en/about/",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "six-dijkstra-2026",
+  "n": 17,
+  "short": "Six Dijkstra & Donders (2026)",
+  "title": "Verkenning naar een Nederlands AI-impact- en -veiligheidsinstituut (NL-AISI). De Digitale Doetank",
+  "url": "https://www.tweedekamer.nl/downloads/document?id=2026D65621",
+  "archive": "https://web.archive.org/web/20261218173633/https://www.tweedekamer.nl/downloads/document?id=2026D65621",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "staatssecretaris-2026",
+  "n": 18,
+  "short": "Staatssecretaris van Economische Zaken en Klimaat (2026)",
+  "title": "Moties en toezeggingen digitalisering EZK Q4 2026 (2026D65620). Tweede Kamer",
+  "url": "https://www.tweedekamer.nl/downloads/document?id=2026D65620",
+  "archive": "https://web.archive.org/web/20261218173703/https://www.tweedekamer.nl/downloads/document?id=2026D65620",
+  "archived": "2026-12-18"
+ },
+ {
+  "id": "sterman-1989",
+  "n": 19,
+  "short": "Sterman (1989)",
+  "title": "Modeling managerial behavior: Misperceptions of feedback in a dynamic decision making experiment. Management Science, 35(3), 321–339",
+  "url": "https://doi.org/10.1287/mnsc.35.3.321",
+  "archive": null,
+  "archived": null
+ }
+]

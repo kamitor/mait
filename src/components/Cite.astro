@@ -1,0 +1,12 @@
+---
+// Inline citation: superscript number(s) linking to the reference list on the same page.
+import refs from '../data/references.json';
+interface Props { ids: string[]; }
+const { ids } = Astro.props;
+const items = ids.map((id) => {
+  const r = refs.find((x) => x.id === id);
+  if (!r) throw new Error(`Unknown reference id: ${id}`);
+  return r;
+});
+---
+<sup class="cite">[{items.map((r, i) => (<>{i > 0 && ', '}<a href={`#ref-${r.id}`} title={r.short}>{r.n}</a></>))}]</sup>
