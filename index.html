@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAIT: an AI testing hub for the people</title>
+<meta name="description" content="MAIT (Making AI Trustworthy): an independent place in Dutch hackerspaces to try and test AI safely, for small companies and citizens.">
+<style>
+  :root{--ink:#1d1d1b;--muted:#5b5b57;--bg:#fbfaf7;--card:#fff;--line:#e6e3dc;--accent:#c2410c;--accent-soft:#fff1e8}
+  @media (prefers-color-scheme:dark){:root{--ink:#ecebe7;--muted:#a9a8a2;--bg:#151514;--card:#1e1e1c;--line:#33332f;--accent:#fb923c;--accent-soft:#2a1d14}}
+  *{box-sizing:border-box}
+  body{margin:0;font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:760px;margin:0 auto;padding:0 22px 80px}
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:.3em 0 .4em}
+  .lead{font-size:1.2rem;color:var(--muted);margin:0}
+  h2{font-size:1.45rem;margin:56px 0 12px}
+  h3{font-size:1.1rem;margin:0 0 4px}
+  p{margin:0 0 1em}
+  .story{background:var(--accent-soft);border-left:4px solid var(--accent);padding:18px 22px;border-radius:6px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .stat b{display:block;font-size:1.8rem;line-height:1.1}
+  .stat span{font-size:.9rem;color:var(--muted)}
+  .cards{display:grid;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .card p{margin:0;color:var(--muted)}
+  ul{padding-left:1.2em} li{margin:.3em 0}
+  .pill{display:inline-block;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;background:var(--card)}
+  .answer{font-size:1.15rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-top:40px}
+  footer{margin-top:64px;font-size:.85rem;color:var(--muted)}
+  footer ol{padding-left:1.2em} footer li{margin:.2em 0;word-break:break-word}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">MAIT · Making AI Trustworthy</div>
+  <h1>An AI testing hub for the people</h1>
+  <p class="lead">An independent place in Dutch hackerspaces where small companies and citizens can try AI safely, and see openly what it can and cannot do.</p>
+</header>
+
+<h2>Why: a few curious people can show everybody</h2>
+<div class="story">
+  <p>In 2006, nine out of ten Dutch voters used the same voting computer. Hackers said it was just a computer and could also play chess. The man whose company sold it answered: "I would like to see that demonstrated." So they made it play chess. They also showed that someone with brief access could change the election result, almost without a trace.<sup>1</sup></p>
+  <p style="margin:0">A year later the machines lost their approval and the Netherlands went back to paper and the red pencil.<sup>2</sup> <strong>We want to do that with AI.</strong></p>
+</div>
+
+<h2>The gap</h2>
+<div class="stats">
+  <div class="stat"><b>32.5%</b><span>of EU companies (10+ staff) used AI in 2026, up from 20.0%</span></div>
+  <div class="stat"><b>28.8% vs 70.8%</b><span>small vs large companies using AI</span></div>
+  <div class="stat"><b>67.4%</b><span>of companies that considered AI but don't use it name lack of expertise</span></div>
+</div>
+<p>Source: Eurostat.<sup>3</sup> The EU has regulatory sandboxes (for AI providers) and Digital Innovation Hubs (for companies and public bodies). In a short search we found no Dutch place that tests everyday AI tools for both small companies <em>and</em> citizens.</p>
+
+<h2>What MAIT does</h2>
+<div class="cards">
+  <div class="card"><h3>1. Simulations</h3><p>We copy a piece of the real world, let AI run it, and test whether it is safe and useful. First a normal day, then we attack it. All people and files are made up, so no real person can get hurt.</p>
+    <p style="margin-top:10px"><span class="pill">Hijack the Town: AI at the citizen desk</span><span class="pill">The Logistics Hub</span><span class="pill">The Truck Factory</span></p></div>
+  <div class="card"><h3>2. Serious games</h3><p>In the games people decide. Players run fail and doom scenarios, like the beer game,<sup>4</sup> as card games or a Dungeons &amp; Dragons-style adventure, starting with Europe 2031.<sup>5</sup> Be the attacker, the defender or the official who has to solve it.</p></div>
+  <div class="card"><h3>3. AI for the people</h3><p>We run advanced open models on hardware a small business could buy, write down how, and share it. A baker can bring a real question and get clear advice: what works, where it breaks, and where you shouldn't use it.</p></div>
+</div>
+
+<h2>How we work: trust, but verify</h2>
+<p>The seller wants to sell, and hackers are not neutral either. So nobody should have to trust us blindly:</p>
+<ul>
+  <li>We publish how we test <strong>before</strong> we start.</li>
+  <li>Every result goes online, also the bad ones. Security holes follow once they are fixed; visitors' questions stay private.</li>
+  <li>Someone from outside the hackerspace repeats part of our tests, and we publish the seller's reply.</li>
+  <li>We list who funds us. Funders and the hackerspace do not decide the results.</li>
+</ul>
+<p>We give advice, not certificates.</p>
+
+<h2>Start small</h2>
+<p>A six-month pilot in one hackerspace, with only the citizen desk, plus some evenings at a place people already trust, such as a library. The Repair Café also started with one location in Amsterdam in 2009; now there are thousands.<sup>6</sup></p>
+<p><strong>We stop or join an existing hub if:</strong> the innovation hubs already offer this, fewer than ten people or companies bring a question to the pilot, or our testers find nothing a standard automated test misses.</p>
+
+<p class="answer">Europe has rules and innovation hubs. It also needs local places that openly show what AI can and cannot do, so companies can start without having to believe the seller, citizens are better protected, and Europe depends less on a few large vendors.</p>
+
+<footer>
+  <p>Based on the research proposal by Christiaan Verhoef for the SAIN AI Governance course, Utrecht, Q4 2026.</p>
+  <ol>
+    <li>Gonggrijp &amp; Hengeveld (2007), <a href="https://static.usenix.org/events/evt07/tech/full_papers/gonggrijp/gonggrijp.pdf">Studying the Nedap/Groenendaal ES3B voting computer</a>.</li>
+    <li>European Digital Rights (2007), <a href="https://edri.org/our-work/edrigramnumber5-20e-voting-machines-netherlands/">Electronic voting machines eliminated in the Netherlands</a>.</li>
+    <li>Eurostat (2026), <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2">1 in 3 EU businesses used AI in 2026</a> and <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises">Use of AI in enterprises</a>.</li>
+    <li>Sterman (1989), <a href="https://doi.org/10.1287/mnsc.35.3.321">Modeling managerial behavior</a>.</li>
+    <li>Juijn et al. (2026), <a href="https://europe2031.ai/">Europe 2031</a>.</li>
+    <li>Repair Café International, <a href="https://www.repaircafe.org/en/about/">About Repair Café</a>.</li>
+  </ol>
+</footer>
+</main>
+</body>
+</html>
