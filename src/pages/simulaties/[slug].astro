@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
 import sims from '../../data/simulations.json';
 export function getStaticPaths() {
-  return sims.map((s) => ({ params: { slug: s.id }, props: { s } }));
+  return sims.filter((s) => !s.built).map((s) => ({ params: { slug: s.id }, props: { s } }));
 }
 const { s } = Astro.props;
 ---

@@ -48,7 +48,10 @@ for (const file of files) {
     if (!existsSync(fsPath)) { errors.push(`${pageUrl}: broken link ${ref} -> ${fsPath}`); continue; }
     if (frag && fsPath.endsWith('.html') && !idsOf(fsPath).has(frag)) errors.push(`${pageUrl}: missing fragment #${frag} in ${rel || '/'}`);
   }
-  if (/<script/i.test(html)) errors.push(`${pageUrl}: contains <script>`);
+  if (pageUrl.startsWith(BASE + '/simulaties/') && html.includes('quarto-ojs')) {
+    // Quarto/OJS simulation pages: local scripts are allowed, external ones are not.
+    for (const m of html.matchAll(/<script[^>]*\ssrc=["'](https?:)?\/\/[^"']+/gi)) errors.push(`${pageUrl}: external script ${m[0].slice(-60)}`);
+  } else if (/<script/i.test(html)) errors.push(`${pageUrl}: contains <script>`);
 }
 console.log(`pages: ${files.length}, internal references checked: ${checked}, errors: ${errors.length}`);
 for (const e of errors) console.log('  ✗ ' + e);

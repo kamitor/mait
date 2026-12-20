@@ -1,6 +1,8 @@
 project:
-  type: website
+  type: default
   output-dir: _site
+  render:
+    - hijack-the-town/index.qmd
 lang: nl
 execute:
   echo: true

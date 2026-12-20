@@ -1,0 +1,103 @@
+---
+title: "Hijack the Town: één bericht, een rij AI-assistenten"
+description: "MAIT (Making AI Trustworthy): probeer AI uit voordat je er je hele leven aan vastzit. Een rekenmodel om mee te spelen, met verzonnen getallen: hoe ver komt één kwaadaardig bericht door verbonden AI-agents?"
+---
+
+<p class="kicker">Simulatie 1 van 3 · Hijack the Town</p>
+
+<p class="en">In English: one malicious message reaches a town's AI desk. How often does a file leak or a payment go out, and how much does a blue team spotting it help? Slide and see.</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+## Jij bent de hacker
+
+In onze simulatie *Hijack the Town* doet AI het werk aan het burgerloket: adreswijzigingen, uitkeringen, betalingen. Alle mensen en bestanden zijn verzonnen. Jij stuurt één heel gewoon bericht. Er zit een verstopte opdracht in. Hoe ver komt het?
+
+
+- **Leren:** verbonden AI-agents geven elkaar werk door. Eén overtuigde agent kan de opdracht dus doorgeven aan de volgende. En elke stap geeft het blauwe team (de verdedigers) een nieuwe kans om in te grijpen.
+- **Spelen:** schuif en kijk hoe vaak je er met je bericht in slaagt.
+- **Doen:** de R-code staat onder "R-code bekijken". Draai hem zelf, verander een getal, controleer de uitkomst.
+
+## Het model in vijf regels
+
+1. Het bericht komt binnen bij agent 1, het loket.
+2. Elke agent volgt de verstopte opdracht met een kans, en geeft hem dan door aan de volgende. Volgt een agent hem niet, dan stopt de aanval.
+3. Agent 2 heeft toegang tot bestanden. Volgt agent 2 de opdracht, dan lekt er een bestand.
+4. De laatste agent kan betalingen doen. Volgt die de opdracht, dan gaat er een betaling uit.
+5. Na elke stap kan het blauwe team het opmerken en de aanval stoppen.
+
+<div class="tryit"><b>Probeer dit:</b> zet de kans dat een agent volgt op 40% en het opmerken op 0%. Schuif het opmerken dan stap voor stap omhoog. Zet daarna het aantal agents van 3 op 6.</div>
+
+```{r}
+#| label: model
+#| file: ../R/hijack.R
+```
+
+```{r}
+#| label: export
+#| echo: false
+ojs_define(hj = hj)
+```
+
+{{< include ../_helpers.qmd >}}
+
+::: {.controls}
+```{ojs}
+//| echo: false
+viewof n = slider("Aantal verbonden AI-agents", {min: 3, max: 6, step: 1, value: 4})
+```
+
+```{ojs}
+//| echo: false
+viewof p = slider("Kans dat een agent de verstopte instructie volgt", {min: 5, max: 95, step: 5, value: 40, suffix: "%"})
+```
+
+```{ojs}
+//| echo: false
+viewof d = slider("Kans dat het blauwe team het per stap opmerkt", {min: 0, max: 60, step: 10, value: 20, suffix: "%"})
+```
+:::
+
+```{ojs}
+//| echo: false
+all = transpose(hj)
+cur = all.find(r => r.n === n && r.p === p && r.d === d)
+base = all.find(r => r.n === n && r.p === p && r.d === 0)
+barRows([
+  {name: "Bestand lekt", value: cur.leak, cls: "warn"},
+  {name: "Betaling gaat uit", value: cur.pay, cls: "bad"},
+  {name: "Opgemerkt", value: cur.caught, cls: "good"}
+], {label: `Uit 10.000 runs: bestand lekt ${(cur.leak*100).toFixed(1)}%, betaling gaat uit ${(cur.pay*100).toFixed(1)}%, opgemerkt ${(cur.caught*100).toFixed(1)}%.`})
+```
+
+```{ojs}
+//| echo: false
+html`<p class="readout">Zonder opmerken gaat er in <strong>${(base.pay * 100).toFixed(1).replace(".", ",")}%</strong> van de runs een betaling uit. Met jouw instelling is dat <strong>${(cur.pay * 100).toFixed(1).replace(".", ",")}%</strong>.</p>`
+```
+
+```{ojs}
+//| echo: false
+lineChart([
+  {name: "Betaling gaat uit", cls: "s3", points: [0, 10, 20, 30, 40, 50, 60].map(dd => ({x: dd, y: all.find(r => r.n === n && r.p === p && r.d === dd).pay * 100}))},
+  {name: "Bestand lekt", cls: "s2", dash: "8 4", points: [0, 10, 20, 30, 40, 50, 60].map(dd => ({x: dd, y: all.find(r => r.n === n && r.p === p && r.d === dd).leak * 100}))}
+], {xlabel: "kans dat het blauwe team het per stap opmerkt (%)", ylabel: "% van de runs", ymax: 100, xticks: [0, 20, 40, 60],
+    label: "Hoe vaak er een bestand lekt of een betaling uitgaat, afhankelijk van hoe vaak het blauwe team het opmerkt."})
+```
+
+## Wat zie je?
+
+Hoe meer agents achter elkaar hangen, hoe kleiner de kans dat de instructie helemaal doorkomt, tenzij elke agent hem bijna altijd volgt. Elke stap geeft het blauwe team een nieuwe kans om in te grijpen. En een agent die vaak meegaat, maakt alle schakels erna kwetsbaar.
+
+De getallen zijn verzonnen. Het is een rekenmodel, geen meting. In de echte simulatie bouwen we een (verzonnen) loket met echte AI en publiceren we elke uitkomst, ook de slechte.
+
+## Wat dit niet kan vertellen
+
+- Hoe vaak echte AI-systemen een verstopte opdracht volgen.
+- Of agents die hetzelfde AI-model gebruiken samen kwetsbaar zijn. Hier zijn alle agents onafhankelijk.
+- Hoe goed echte detectie werkt.
+
+Het volledige ontwerp staat in [DESIGN.md](https://github.com/kamitor/mait/blob/main/simulaties/DESIGN.md).
+
+*Waarom dit bij MAIT hoort:* zo oefenen we aanvallen veilig. Bekijk ook <a href="/mait/simulaties/logistics-hub/">The Logistics Hub</a> of <a href="/mait/simulaties/truck-factory/">The Truck Factory</a>.
+
+<p><a class="btn" href="/mait/simulaties/">Alle simulaties</a></p>

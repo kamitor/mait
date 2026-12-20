@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { url } from '../../lib/url';
+import data from '../../data/simulations.json';
+const built = new Set(data.filter((d) => d.built).map((d) => d.id));
 const sims = [
   { id: 'hijack-the-town', title: 'Hijack the Town', en: 'One message, a town desk and a chain of AI helpers.',
     text: 'AI doet het werk aan het burgerloket. Jij bent de hacker met één gewoon bericht. Hoe ver komt het? Je schuift aan de kans dat een AI de verstopte opdracht volgt en aan de kans dat het verdedigende team het ziet, en je ziet hoe vaak er een bestand lekt of een betaling uitgaat.' },
@@ -22,10 +24,10 @@ const sims = [
   <div class="cards">
     {sims.map(s => (
       <div class="card" id={s.id}>
-        <h3>{s.title} <span class="pill">Binnenkort te spelen</span></h3>
+        <h3>{s.title} <span class="pill">{built.has(s.id) ? 'Speel nu' : 'Binnenkort te spelen'}</span></h3>
         <p>{s.text}</p>
         <p class="en" lang="en">{s.en}</p>
-        <p><a href={url(`simulaties/${s.id}/`)}>Lees de schets: wat je straks kunt proberen</a></p>
+        <p>{built.has(s.id) ? <a class="btn" href={url(`simulaties/${s.id}/`)}>Speel {s.title}</a> : <a href={url(`simulaties/${s.id}/`)}>Lees de schets: wat je straks kunt proberen</a>}</p>
       </div>
     ))}
   </div>

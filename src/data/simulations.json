@@ -22,7 +22,8 @@
    "hoe vaak echte AI-systemen verstopte opdrachten volgen",
    "of agents met hetzelfde AI-model achter zich samen kwetsbaar zijn",
    "hoe goed echte detectie werkt"
-  ]
+  ],
+  "built": true
  },
  {
   "id": "logistics-hub",
@@ -49,7 +50,8 @@
    "of AI de fout van het bierspel maakt of juist beter plant (dat testen we later in de echte simulatie)",
    "echte kosten"
   ],
-  "src": true
+  "src": true,
+  "built": false
  },
  {
   "id": "truck-factory",
@@ -75,6 +77,7 @@
    "echte foutenpercentages of kosten",
    "of mensen echt zo controleren",
    "wat er gebeurt als meerdere lijnen samenhangen"
-  ]
+  ],
+  "built": false
  }
 ]

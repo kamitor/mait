@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check-links": "node scripts/check-links.mjs",
-    "check-sources": "node scripts/check-sources.mjs"
+    "check-sources": "node scripts/check-sources.mjs",
+    "simulaties:test": "cd simulaties && for f in tests/*.R; do Rscript \"$f\" || exit 1; done",
+    "simulaties": "npm run simulaties:test && cat src/styles/site.css simulaties/sim-extra.css > simulaties/mait-sim.css && rm -rf simulaties/_site simulaties/.quarto && quarto render simulaties && rm -rf public/simulaties && cp -r simulaties/_site public/simulaties && rm -f public/simulaties/search.json"
   },
   "engines": {
     "node": ">=22.12.0"

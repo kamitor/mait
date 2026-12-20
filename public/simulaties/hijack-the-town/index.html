@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nl" xml:lang="nl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="MAIT (Making AI Trustworthy): probeer AI uit voordat je er je hele leven aan vastzit. Een rekenmodel om mee te spelen, met verzonnen getallen: hoe ver komt één kwaadaardig bericht door verbonden AI-agents?">
+
+<title>Hijack the Town: één bericht, een rij AI-assistenten</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script type="module" src="index_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="index_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<script type="ojs-define">
+{"contents":[{"name":"hj","value":{"n":[3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6,3,4,5,6],"p":[5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95,5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95,5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95,5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95,5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95,5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95,5,5,5,5,10,10,10,10,15,15,15,15,20,20,20,20,25,25,25,25,30,30,30,30,35,35,35,35,40,40,40,40,45,45,45,45,50,50,50,50,55,55,55,55,60,60,60,60,65,65,65,65,70,70,70,70,75,75,75,75,80,80,80,80,85,85,85,85,90,90,90,90,95,95,95,95],"d":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60],"leak":[0.0022,0.0022,0.0022,0.0022,0.0105,0.0105,0.0105,0.0105,0.0218,0.0218,0.0218,0.0218,0.0393,0.0393,0.0393,0.0393,0.0632,0.0632,0.0632,0.0632,0.0902,0.0902,0.0902,0.0902,0.1232,0.1232,0.1232,0.1232,0.162,0.162,0.162,0.162,0.2062,0.2062,0.2062,0.2062,0.2552,0.2552,0.2552,0.2552,0.3063,0.3063,0.3063,0.3063,0.3636,0.3636,0.3636,0.3636,0.429,0.429,0.429,0.429,0.4935,0.4935,0.4935,0.4935,0.5626,0.5626,0.5626,0.5626,0.6378,0.6378,0.6378,0.6378,0.7164,0.7164,0.7164,0.7164,0.8073,0.8073,0.8073,0.8073,0.9012,0.9012,0.9012,0.9012,0.0019,0.0019,0.0019,0.0019,0.0094,0.0094,0.0094,0.0094,0.0198,0.0198,0.0198,0.0198,0.0351,0.0351,0.0351,0.0351,0.0562,0.0562,0.0562,0.0562,0.0807,0.0807,0.0807,0.0807,0.1107,0.1107,0.1107,0.1107,0.1449,0.1449,0.1449,0.1449,0.1852,0.1852,0.1852,0.1852,0.2297,0.2297,0.2297,0.2297,0.2751,0.2751,0.2751,0.2751,0.3271,0.3271,0.3271,0.3271,0.3863,0.3863,0.3863,0.3863,0.4444,0.4444,0.4444,0.4444,0.5062,0.5062,0.5062,0.5062,0.5737,0.5737,0.5737,0.5737,0.6458,0.6458,0.6458,0.6458,0.7281,0.7281,0.7281,0.7281,0.8123,0.8123,0.8123,0.8123,0.0018,0.0018,0.0018,0.0018,0.0084,0.0084,0.0084,0.0084,0.0171,0.0171,0.0171,0.0171,0.0309,0.0309,0.0309,0.0309,0.0497,0.0497,0.0497,0.0497,0.0712,0.0712,0.0712,0.0712,0.0978,0.0978,0.0978,0.0978,0.1286,0.1286,0.1286,0.1286,0.1658,0.1658,0.1658,0.1658,0.2053,0.2053,0.2053,0.2053,0.2462,0.2462,0.2462,0.2462,0.2922,0.2922,0.2922,0.2922,0.3447,0.3447,0.3447,0.3447,0.397,0.397,0.397,0.397,0.4529,0.4529,0.4529,0.4529,0.5114,0.5114,0.5114,0.5114,0.5757,0.5757,0.5757,0.5757,0.6498,0.6498,0.6498,0.6498,0.7217,0.7217,0.7217,0.7217,0.0017,0.0017,0.0017,0.0017,0.0071,0.0071,0.0071,0.0071,0.0148,0.0148,0.0148,0.0148,0.0266,0.0266,0.0266,0.0266,0.0427,0.0427,0.0427,0.0427,0.0618,0.0618,0.0618,0.0618,0.0857,0.0857,0.0857,0.0857,0.1132,0.1132,0.1132,0.1132,0.1452,0.1452,0.1452,0.1452,0.1796,0.1796,0.1796,0.1796,0.2151,0.2151,0.2151,0.2151,0.2564,0.2564,0.2564,0.2564,0.303,0.303,0.303,0.303,0.3479,0.3479,0.3479,0.3479,0.3971,0.3971,0.3971,0.3971,0.4484,0.4484,0.4484,0.4484,0.5042,0.5042,0.5042,0.5042,0.5702,0.5702,0.5702,0.5702,0.6347,0.6347,0.6347,0.6347,0.0015,0.0015,0.0015,0.0015,0.006,0.006,0.006,0.006,0.0124,0.0124,0.0124,0.0124,0.0227,0.0227,0.0227,0.0227,0.0368,0.0368,0.0368,0.0368,0.0528,0.0528,0.0528,0.0528,0.0739,0.0739,0.0739,0.0739,0.0991,0.0991,0.0991,0.0991,0.126,0.126,0.126,0.126,0.156,0.156,0.156,0.156,0.1877,0.1877,0.1877,0.1877,0.2236,0.2236,0.2236,0.2236,0.2644,0.2644,0.2644,0.2644,0.3025,0.3025,0.3025,0.3025,0.3446,0.3446,0.3446,0.3446,0.3899,0.3899,0.3899,0.3899,0.4385,0.4385,0.4385,0.4385,0.496,0.496,0.496,0.496,0.5511,0.5511,0.5511,0.5511,0.001,0.001,0.001,0.001,0.0049,0.0049,0.0049,0.0049,0.0102,0.0102,0.0102,0.0102,0.0192,0.0192,0.0192,0.0192,0.0311,0.0311,0.0311,0.0311,0.0436,0.0436,0.0436,0.0436,0.0607,0.0607,0.0607,0.0607,0.0829,0.0829,0.0829,0.0829,0.1052,0.1052,0.1052,0.1052,0.1309,0.1309,0.1309,0.1309,0.1578,0.1578,0.1578,0.1578,0.1878,0.1878,0.1878,0.1878,0.2222,0.2222,0.2222,0.2222,0.255,0.255,0.255,0.255,0.2897,0.2897,0.2897,0.2897,0.3279,0.3279,0.3279,0.3279,0.3687,0.3687,0.3687,0.3687,0.4169,0.4169,0.4169,0.4169,0.4622,0.4622,0.4622,0.4622,0.0008,0.0008,0.0008,0.0008,0.0044,0.0044,0.0044,0.0044,0.0091,0.0091,0.0091,0.0091,0.0164,0.0164,0.0164,0.0164,0.0254,0.0254,0.0254,0.0254,0.036,0.036,0.036,0.036,0.0487,0.0487,0.0487,0.0487,0.0661,0.0661,0.0661,0.0661,0.0833,0.0833,0.0833,0.0833,0.1043,0.1043,0.1043,0.1043,0.1262,0.1262,0.1262,0.1262,0.1499,0.1499,0.1499,0.1499,0.1771,0.1771,0.1771,0.1771,0.2039,0.2039,0.2039,0.2039,0.231,0.231,0.231,0.231,0.2623,0.2623,0.2623,0.2623,0.2947,0.2947,0.2947,0.2947,0.3328,0.3328,0.3328,0.3328,0.369,0.369,0.369,0.369],"pay":[0.0002,0,0,0,0.0012,0.0001,0,0,0.0034,0.0004,0,0,0.0082,0.0013,0.0001,0.0001,0.0161,0.005,0.0009,0.0003,0.0284,0.0093,0.0029,0.0011,0.0454,0.0167,0.0062,0.0022,0.067,0.0283,0.0114,0.0051,0.0925,0.0435,0.0206,0.0098,0.1267,0.0633,0.0329,0.017,0.1669,0.0912,0.0516,0.0286,0.2182,0.1298,0.0788,0.0484,0.2819,0.1819,0.1192,0.0787,0.3473,0.2415,0.1672,0.1186,0.4236,0.318,0.2365,0.1784,0.5123,0.4074,0.3255,0.2607,0.6099,0.5158,0.438,0.3714,0.7267,0.6527,0.5882,0.5296,0.8573,0.8138,0.772,0.7358,0.0001,0,0,0,0.0009,0.0001,0,0,0.0025,0.0003,0,0,0.0061,0.0009,0,0,0.0124,0.0037,0.0006,0.0002,0.0225,0.0064,0.0014,0.0004,0.0363,0.0116,0.0034,0.001,0.0542,0.0196,0.0066,0.0028,0.0741,0.0303,0.0125,0.0056,0.1023,0.0449,0.0211,0.0099,0.1352,0.0639,0.0325,0.0166,0.178,0.0928,0.0511,0.0286,0.2307,0.1308,0.0778,0.0458,0.2838,0.1733,0.1087,0.0684,0.345,0.23,0.1549,0.1038,0.4164,0.2944,0.2134,0.1522,0.4964,0.3756,0.2871,0.2159,0.5926,0.4776,0.3883,0.3133,0.6976,0.5932,0.5075,0.4332,0.0001,0,0,0,0.0007,0.0001,0,0,0.0022,0.0001,0,0,0.005,0.0004,0,0,0.0105,0.0028,0.0005,0.0001,0.0192,0.0048,0.0009,0.0001,0.029,0.0083,0.0022,0.0003,0.0427,0.0143,0.0042,0.0012,0.0587,0.0212,0.0074,0.0023,0.0822,0.0328,0.0132,0.0051,0.1081,0.0456,0.0201,0.0089,0.1417,0.0651,0.0308,0.0153,0.1831,0.0927,0.0474,0.0249,0.2265,0.1249,0.0683,0.039,0.2747,0.1635,0.0974,0.0583,0.3284,0.2061,0.1326,0.0832,0.391,0.2634,0.1804,0.1195,0.4681,0.3344,0.2421,0.1702,0.5493,0.4157,0.3193,0.2399,0.0001,0,0,0,0.0005,0.0001,0,0,0.0017,0.0001,0,0,0.0036,0.0003,0,0,0.0079,0.002,0.0003,0,0.0147,0.0035,0.0007,0,0.0218,0.0057,0.0018,0.0002,0.0338,0.0098,0.003,0.0007,0.046,0.0149,0.0054,0.0013,0.0649,0.0224,0.0081,0.0026,0.0844,0.0314,0.0125,0.0053,0.1095,0.0444,0.0179,0.008,0.1424,0.0629,0.0273,0.0126,0.1769,0.0842,0.0397,0.0198,0.2144,0.1108,0.057,0.0285,0.2549,0.1393,0.0781,0.0416,0.3008,0.1762,0.1068,0.0599,0.3592,0.2229,0.1419,0.0833,0.4222,0.28,0.1889,0.1197,0.0001,0,0,0,0.0004,0.0001,0,0,0.0013,0.0001,0,0,0.0028,0.0002,0,0,0.0061,0.0012,0.0001,0,0.0111,0.0019,0.0003,0,0.0164,0.0033,0.0007,0.0002,0.0249,0.0061,0.0015,0.0006,0.0337,0.009,0.0026,0.0009,0.0488,0.0145,0.004,0.0014,0.0638,0.0198,0.0062,0.0023,0.0827,0.0281,0.0099,0.0038,0.1063,0.0395,0.0152,0.0059,0.1326,0.0534,0.0219,0.0095,0.1599,0.0702,0.0303,0.0137,0.1904,0.0896,0.0426,0.0196,0.2237,0.1125,0.0576,0.0274,0.2675,0.1423,0.0769,0.0371,0.3139,0.176,0.1019,0.054,0,0,0,0,0.0003,0.0001,0,0,0.0011,0.0001,0,0,0.0021,0.0001,0,0,0.0046,0.0008,0,0,0.0077,0.0012,0.0002,0,0.011,0.0021,0.0004,0.0001,0.0178,0.0036,0.0009,0.0002,0.0239,0.0054,0.0014,0.0003,0.0344,0.0086,0.0022,0.0005,0.0443,0.0117,0.0034,0.001,0.0584,0.0161,0.0051,0.0015,0.0761,0.0232,0.0078,0.0026,0.0946,0.0317,0.0112,0.0041,0.1136,0.0425,0.0158,0.0059,0.1346,0.0542,0.0218,0.008,0.1586,0.0676,0.0297,0.0111,0.189,0.0852,0.0391,0.0156,0.2219,0.1058,0.0509,0.0228,0,0,0,0,0.0002,0,0,0,0.0007,0,0,0,0.0014,0,0,0,0.0027,0.0002,0,0,0.0049,0.0005,0,0,0.0065,0.0008,0.0001,0.0001,0.0113,0.0015,0.0005,0.0002,0.015,0.002,0.0007,0.0002,0.0212,0.0032,0.0008,0.0002,0.0274,0.0049,0.0013,0.0003,0.0361,0.0067,0.002,0.0005,0.0474,0.0104,0.0029,0.0008,0.0597,0.0149,0.0044,0.0015,0.0718,0.0204,0.0064,0.0024,0.0854,0.0258,0.0084,0.0027,0.1005,0.0324,0.0114,0.0037,0.1202,0.0411,0.015,0.0052,0.1416,0.0511,0.0203,0.008],"caught":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0037,0.0037,0.0037,0.0037,0.0084,0.0084,0.0084,0.0084,0.0149,0.0149,0.0149,0.0149,0.0224,0.0226,0.0226,0.0226,0.0302,0.0305,0.0306,0.0307,0.038,0.0386,0.0388,0.039,0.0473,0.0483,0.0486,0.0489,0.0586,0.0605,0.0612,0.0617,0.0692,0.0719,0.073,0.0736,0.0832,0.0868,0.0891,0.09,0.0968,0.103,0.1058,0.1072,0.1098,0.1186,0.1232,0.1255,0.1247,0.1372,0.1455,0.1492,0.1407,0.1586,0.1704,0.176,0.1576,0.1806,0.1968,0.206,0.1776,0.2074,0.2296,0.2447,0.1954,0.2331,0.2643,0.2862,0.2175,0.2647,0.3068,0.3373,0.2461,0.3063,0.3602,0.4009,0.009,0.009,0.009,0.009,0.0185,0.0185,0.0185,0.0185,0.0297,0.0297,0.0297,0.0297,0.0439,0.0442,0.0442,0.0442,0.0581,0.0586,0.0587,0.0587,0.0728,0.0739,0.0743,0.0743,0.0909,0.0925,0.0932,0.0932,0.1102,0.1129,0.1143,0.1147,0.1299,0.1337,0.1358,0.1363,0.1524,0.1585,0.1617,0.1623,0.1779,0.187,0.1912,0.1926,0.2048,0.2176,0.2244,0.227,0.2339,0.2522,0.2627,0.2666,0.2602,0.2844,0.2988,0.3052,0.2934,0.3243,0.3452,0.3558,0.328,0.3678,0.3964,0.4126,0.363,0.4127,0.4522,0.4759,0.4017,0.4654,0.5187,0.5515,0.447,0.5267,0.5944,0.6407,0.0145,0.0145,0.0145,0.0145,0.0305,0.0305,0.0305,0.0305,0.0473,0.0473,0.0473,0.0473,0.0671,0.0673,0.0673,0.0673,0.0874,0.088,0.0882,0.0882,0.1082,0.1094,0.1099,0.1099,0.1338,0.1355,0.1364,0.1364,0.1599,0.163,0.1643,0.1645,0.1861,0.1907,0.1929,0.1933,0.2163,0.2235,0.2264,0.2268,0.249,0.2588,0.2628,0.2641,0.2847,0.298,0.3034,0.3056,0.3239,0.343,0.3517,0.3554,0.3625,0.3874,0.4004,0.4059,0.4043,0.4374,0.4564,0.4643,0.4478,0.4889,0.5157,0.5278,0.4945,0.5454,0.5824,0.6005,0.5448,0.6096,0.659,0.684,0.6011,0.6826,0.7457,0.7814,0.018,0.018,0.018,0.018,0.0391,0.0391,0.0391,0.0391,0.06,0.06,0.06,0.06,0.0847,0.0848,0.0848,0.0848,0.1108,0.1112,0.1113,0.1113,0.1377,0.1384,0.1386,0.1386,0.1693,0.1707,0.171,0.171,0.2015,0.2039,0.2046,0.2049,0.2337,0.2373,0.2387,0.2392,0.2711,0.2769,0.2789,0.2795,0.3106,0.3181,0.3213,0.3222,0.3547,0.3646,0.3689,0.3704,0.4006,0.4156,0.4222,0.4249,0.4457,0.4664,0.4755,0.4799,0.4956,0.5231,0.5355,0.5421,0.5449,0.5794,0.5974,0.606,0.5982,0.6426,0.6675,0.6801,0.6569,0.7125,0.7468,0.7626,0.7226,0.791,0.8356,0.8592,0.0233,0.0233,0.0233,0.0233,0.0496,0.0497,0.0497,0.0497,0.0758,0.0759,0.0759,0.0759,0.1047,0.1048,0.1048,0.1048,0.1359,0.1363,0.1363,0.1363,0.1686,0.1691,0.1692,0.1692,0.2039,0.205,0.2052,0.2053,0.2405,0.242,0.2425,0.2427,0.2773,0.2799,0.2808,0.2811,0.319,0.323,0.3242,0.3247,0.3628,0.368,0.3699,0.3706,0.4108,0.4178,0.4206,0.4216,0.4616,0.4728,0.4768,0.4785,0.5107,0.5261,0.5316,0.5342,0.5636,0.5848,0.593,0.5967,0.6164,0.6425,0.6541,0.6587,0.6752,0.7086,0.7247,0.731,0.7378,0.78,0.8009,0.8093,0.8059,0.8586,0.8853,0.8971,0.0284,0.0284,0.0284,0.0284,0.0609,0.0609,0.0609,0.0609,0.0925,0.0925,0.0925,0.0925,0.126,0.126,0.126,0.126,0.1615,0.1616,0.1616,0.1616,0.2,0.2003,0.2003,0.2003,0.2397,0.2402,0.2402,0.2403,0.2815,0.2821,0.2823,0.2825,0.3227,0.3235,0.3239,0.3241,0.3691,0.3704,0.3708,0.371,0.416,0.4181,0.4189,0.4191,0.4661,0.4689,0.4702,0.4706,0.521,0.5264,0.5282,0.5289,0.5722,0.5802,0.5825,0.5836,0.6258,0.6375,0.641,0.6428,0.6808,0.6954,0.7003,0.7022,0.7395,0.7585,0.7652,0.7678,0.8026,0.8269,0.8358,0.839,0.8715,0.9014,0.9131,0.9181]}}]}
+</script>
+
+
+<link rel="stylesheet" href="../mait-sim.css">
+</head>
+
+<body>
+
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="/mait/">MAIT<small lang="en">Making AI Trustworthy</small></a>
+  <nav aria-label="Hoofdmenu"><ul>
+    <li><a href="/mait/wat-we-doen/">Wat we doen</a></li>
+    <li><a href="/mait/werkwijze/">Werkwijze</a></li>
+    <li><a href="/mait/simulaties/" aria-current="page">Simulaties</a></li>
+    <li><a href="/mait/doe-mee/">Doe mee</a></li>
+    <li><a href="/mait/partners/">Partners</a></li>
+    <li><a href="/mait/pitch/nl/">Pitch</a></li>
+  </ul></nav>
+</div></header>
+<main class="wrap sim" id="inhoud">
+
+<header id="title-block-header">
+<h1 class="title">Hijack the Town: één bericht, een rij AI-assistenten</h1>
+
+</header>
+
+
+<p class="kicker">
+Simulatie 1 van 3 · Hijack the Town
+</p>
+<p class="en">
+In English: one malicious message reaches a town’s AI desk. How often does a file leak or a payment go out, and how much does a blue team spotting it help? Slide and see.
+</p>
+<div class="toy">
+Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small>
+</div>
+<h2 id="jij-bent-de-hacker">Jij bent de hacker</h2>
+<p>In onze simulatie <em>Hijack the Town</em> doet AI het werk aan het burgerloket: adreswijzigingen, uitkeringen, betalingen. Alle mensen en bestanden zijn verzonnen. Jij stuurt één heel gewoon bericht. Er zit een verstopte opdracht in. Hoe ver komt het?</p>
+<ul>
+<li><strong>Leren:</strong> verbonden AI-agents geven elkaar werk door. Eén overtuigde agent kan de opdracht dus doorgeven aan de volgende. En elke stap geeft het blauwe team (de verdedigers) een nieuwe kans om in te grijpen.</li>
+<li><strong>Spelen:</strong> schuif en kijk hoe vaak je er met je bericht in slaagt.</li>
+<li><strong>Doen:</strong> de R-code staat onder “R-code bekijken”. Draai hem zelf, verander een getal, controleer de uitkomst.</li>
+</ul>
+<h2 id="het-model-in-vijf-regels">Het model in vijf regels</h2>
+<ol type="1">
+<li>Het bericht komt binnen bij agent 1, het loket.</li>
+<li>Elke agent volgt de verstopte opdracht met een kans, en geeft hem dan door aan de volgende. Volgt een agent hem niet, dan stopt de aanval.</li>
+<li>Agent 2 heeft toegang tot bestanden. Volgt agent 2 de opdracht, dan lekt er een bestand.</li>
+<li>De laatste agent kan betalingen doen. Volgt die de opdracht, dan gaat er een betaling uit.</li>
+<li>Na elke stap kan het blauwe team het opmerken en de aanval stoppen.</li>
+</ol>
+<div class="tryit">
+<b>Probeer dit:</b> zet de kans dat een agent volgt op 40% en het opmerken op 0%. Schuif het opmerken dan stap voor stap omhoog. Zet daarna het aantal agents van 3 op 6.
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hijack the Town: één kwaadaardig bericht door een keten van verbonden AI-agents.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Monte Carlo, 10.000 runs per instelling, vaste seed (2026): je krijgt altijd dezelfde cijfers.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Eén set toevalsgetallen wordt hergebruikt voor alle instellingen (common random numbers),</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># zodat de lijnen vloeiend lopen en alleen de instellingen verschillen.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>runs <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>max_n <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>u_follow <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(runs <span class="sc">*</span> max_n), runs, max_n)   <span class="co"># trek per run en per agent: volgt de agent de opdracht?</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>u_spot   <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(runs <span class="sc">*</span> max_n), runs, max_n)   <span class="co"># trek per run en per stap: ziet het blauwe team het?</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># n = aantal agents, p = kans dat een agent de verstopte opdracht volgt,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># d = kans dat het blauwe team het na elke stap opmerkt.</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Agent 1 is het loket, agent 2 heeft toegang tot bestanden, de laatste agent kan betalen.</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>hijack <span class="ot">&lt;-</span> <span class="cf">function</span>(n, p, d) {</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  alive  <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">TRUE</span>, runs)                      <span class="co"># de aanval loopt nog</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  leak   <span class="ot">&lt;-</span> pay <span class="ot">&lt;-</span> caught <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">FALSE</span>, runs)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    follows <span class="ot">&lt;-</span> alive <span class="sc">&amp;</span> (u_follow[, k] <span class="sc">&lt;</span> p)       <span class="co"># agent k volgt de opdracht</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    alive   <span class="ot">&lt;-</span> follows                           <span class="co"># volgt hij niet, dan stopt de aanval hier</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (k <span class="sc">==</span> <span class="dv">2</span>) leak <span class="ot">&lt;-</span> follows                  <span class="co"># agent 2: bestand lekt</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (k <span class="sc">==</span> n) pay  <span class="ot">&lt;-</span> follows                  <span class="co"># laatste agent: betaling gaat uit</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    spotted <span class="ot">&lt;-</span> follows <span class="sc">&amp;</span> (u_spot[, k] <span class="sc">&lt;</span> d)       <span class="co"># het blauwe team ziet het na deze stap</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    caught  <span class="ot">&lt;-</span> caught <span class="sc">|</span> spotted</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    alive   <span class="ot">&lt;-</span> alive <span class="sc">&amp;</span> <span class="sc">!</span>spotted</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">leak =</span> <span class="fu">mean</span>(leak), <span class="at">pay =</span> <span class="fu">mean</span>(pay), <span class="at">caught =</span> <span class="fu">mean</span>(caught))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">n =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">p =</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">95</span>, <span class="dv">5</span>), <span class="at">d =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">60</span>, <span class="dv">10</span>))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>res  <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">mapply</span>(<span class="cf">function</span>(n, p, d) <span class="fu">hijack</span>(n, p <span class="sc">/</span> <span class="dv">100</span>, d <span class="sc">/</span> <span class="dv">100</span>), grid<span class="sc">$</span>n, grid<span class="sc">$</span>p, grid<span class="sc">$</span>d))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>hj   <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(grid, <span class="fu">round</span>(res, <span class="dv">4</span>))</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<!-- Gedeelde tekenhulpjes voor de OJS-cellen (geen externe bibliotheken). Wordt in elke pagina ingevoegd. -->
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="46" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 45;"><span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>slider <span class="op">=</span> <span class="kw">function</span>(label<span class="op">,</span> {min<span class="op">,</span> max<span class="op">,</span> step <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> value<span class="op">,</span> suffix <span class="op">=</span> <span class="st">""</span>}) {</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> input <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;input type="range" min="</span><span class="sc">${</span>min<span class="sc">}</span><span class="vs">" max="</span><span class="sc">${</span>max<span class="sc">}</span><span class="vs">" step="</span><span class="sc">${</span>step<span class="sc">}</span><span class="vs">" value="</span><span class="sc">${</span>value<span class="sc">}</span><span class="vs">"&gt;`</span><span class="op">;</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> out <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;output&gt;</span><span class="sc">${</span>value<span class="sc">}${</span>suffix<span class="sc">}</span><span class="vs">&lt;/output&gt;`</span><span class="op">;</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> form <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="slider"&gt;&lt;label&gt;</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">: &lt;strong&gt;</span><span class="sc">${</span>out<span class="sc">}</span><span class="vs">&lt;/strong&gt;&lt;/label&gt;</span><span class="sc">${</span>input<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>  form<span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="op">+</span>value<span class="op">;</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>  input<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="op">+</span>input<span class="op">.</span><span class="at">value</span><span class="op">;</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    out<span class="op">.</span><span class="at">value</span> <span class="op">=</span> input<span class="op">.</span><span class="at">value</span> <span class="op">+</span> suffix<span class="op">;</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    form<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">CustomEvent</span>(<span class="st">"input"</span><span class="op">,</span> {<span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span>}))<span class="op">;</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> form<span class="op">;</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="51" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 50;"><span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>legend <span class="op">=</span> <span class="kw">function</span>(items) {</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;ul class="legend"&gt;</span><span class="sc">${</span>items<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;li&gt;&lt;svg width="34" height="10" aria-hidden="true"&gt;&lt;line x1="1" x2="33" y1="5" y2="5" class="</span><span class="sc">${</span>d<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">" stroke-width="3" stroke-dasharray="</span><span class="sc">${</span>d<span class="op">.</span><span class="at">dash</span> <span class="op">??</span> <span class="st">""</span><span class="sc">}</span><span class="vs">" /&gt;&lt;/svg&gt; </span><span class="sc">${</span>d<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs">&lt;/li&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/ul&gt;`</span><span class="op">;</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="56" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 55;"><span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>lineChart <span class="op">=</span> <span class="kw">function</span>(series<span class="op">,</span> {width <span class="op">=</span> <span class="dv">480</span><span class="op">,</span> height <span class="op">=</span> <span class="dv">340</span><span class="op">,</span> xlabel <span class="op">=</span> <span class="st">""</span><span class="op">,</span> ylabel <span class="op">=</span> <span class="st">""</span><span class="op">,</span> ymax<span class="op">,</span> xticks<span class="op">,</span> ref <span class="op">=</span> <span class="kw">null</span><span class="op">,</span> label <span class="op">=</span> <span class="st">""</span>} <span class="op">=</span> {}) {</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> m <span class="op">=</span> {<span class="dt">t</span><span class="op">:</span> <span class="dv">14</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">14</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> <span class="dv">44</span><span class="op">,</span> <span class="dt">l</span><span class="op">:</span> <span class="dv">56</span>}<span class="op">;</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> iw <span class="op">=</span> width <span class="op">-</span> m<span class="op">.</span><span class="at">l</span> <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="op">,</span> ih <span class="op">=</span> height <span class="op">-</span> m<span class="op">.</span><span class="at">t</span> <span class="op">-</span> m<span class="op">.</span><span class="at">b</span><span class="op">;</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xs <span class="op">=</span> series<span class="op">.</span><span class="fu">flatMap</span>(s <span class="kw">=&gt;</span> s<span class="op">.</span><span class="at">points</span><span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> p<span class="op">.</span><span class="at">x</span>))<span class="op">;</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> x0 <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="op">...</span>xs)<span class="op">,</span> x1 <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="op">...</span>xs)<span class="op">;</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> y1 <span class="op">=</span> ymax <span class="op">??</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="op">...</span>series<span class="op">.</span><span class="fu">flatMap</span>(s <span class="kw">=&gt;</span> s<span class="op">.</span><span class="at">points</span><span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> p<span class="op">.</span><span class="at">y</span>))<span class="op">,</span> ref <span class="op">?</span> ref<span class="op">.</span><span class="at">y</span> <span class="op">:</span> <span class="dv">0</span>) <span class="op">*</span> <span class="fl">1.08</span><span class="op">;</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> X <span class="op">=</span> x <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">l</span> <span class="op">+</span> (x <span class="op">-</span> x0) <span class="op">/</span> (x1 <span class="op">-</span> x0) <span class="op">*</span> iw<span class="op">;</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> Y <span class="op">=</span> y <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> ih <span class="op">-</span> y <span class="op">/</span> y1 <span class="op">*</span> ih<span class="op">;</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> yt <span class="op">=</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span>]<span class="op">.</span><span class="fu">map</span>(i <span class="kw">=&gt;</span> i <span class="op">*</span> y1 <span class="op">/</span> <span class="dv">4</span>)<span class="op">;</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xt <span class="op">=</span> xticks <span class="op">??</span> [x0<span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>((x0 <span class="op">+</span> x1) <span class="op">/</span> <span class="dv">2</span>)<span class="op">,</span> x1]<span class="op">;</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fmt <span class="op">=</span> v <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(v)<span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"nl-NL"</span>)<span class="op">;</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chart <span class="op">=</span> <span class="fu">svg</span><span class="vs">`&lt;svg viewBox="0 0 </span><span class="sc">${</span>width<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>height<span class="sc">}</span><span class="vs">" role="img" aria-label="</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">" style="width:100%;height:auto"&gt;</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>yt<span class="op">.</span><span class="fu">map</span>(v <span class="kw">=&gt;</span> <span class="fu">svg</span><span class="vs">`&lt;g&gt;&lt;line class="grid" x1="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span><span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span>width <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span><span class="fu">Y</span>(v)<span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span><span class="fu">Y</span>(v)<span class="sc">}</span><span class="vs">" /&gt;&lt;text class="tick" x="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span> <span class="op">-</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(v) <span class="op">+</span> <span class="dv">4</span><span class="sc">}</span><span class="vs">" text-anchor="end"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(v)<span class="sc">}</span><span class="vs">&lt;/text&gt;&lt;/g&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>xt<span class="op">.</span><span class="fu">map</span>(v <span class="kw">=&gt;</span> <span class="fu">svg</span><span class="vs">`&lt;text class="tick" x="</span><span class="sc">${</span><span class="fu">X</span>(v)<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>height <span class="op">-</span> m<span class="op">.</span><span class="at">b</span> <span class="op">+</span> <span class="dv">18</span><span class="sc">}</span><span class="vs">" text-anchor="middle"&gt;</span><span class="sc">${</span>v<span class="sc">}</span><span class="vs">&lt;/text&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text class="axis" x="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span> <span class="op">+</span> iw <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>height <span class="op">-</span> <span class="dv">6</span><span class="sc">}</span><span class="vs">" text-anchor="middle"&gt;</span><span class="sc">${</span>xlabel<span class="sc">}</span><span class="vs">&lt;/text&gt;</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text class="axis" transform="</span><span class="sc">${</span><span class="vs">`translate(14 </span><span class="sc">${</span>m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> ih <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="vs">) rotate(-90)`</span><span class="sc">}</span><span class="vs">" text-anchor="middle"&gt;</span><span class="sc">${</span>ylabel<span class="sc">}</span><span class="vs">&lt;/text&gt;</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>ref <span class="op">?</span> <span class="fu">svg</span><span class="vs">`&lt;g&gt;&lt;line class="ref" x1="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span><span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span>width <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span><span class="fu">Y</span>(ref<span class="op">.</span><span class="at">y</span>)<span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span><span class="fu">Y</span>(ref<span class="op">.</span><span class="at">y</span>)<span class="sc">}</span><span class="vs">" stroke-dasharray="2 5" /&gt;&lt;text class="tick" x="</span><span class="sc">${</span>width <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(ref<span class="op">.</span><span class="at">y</span>) <span class="op">-</span> <span class="dv">6</span><span class="sc">}</span><span class="vs">" text-anchor="end"&gt;</span><span class="sc">${</span>ref<span class="op">.</span><span class="at">label</span><span class="sc">}</span><span class="vs">&lt;/text&gt;&lt;/g&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>series<span class="op">.</span><span class="fu">map</span>(s <span class="kw">=&gt;</span> <span class="fu">svg</span><span class="vs">`&lt;path class="</span><span class="sc">${</span>s<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="</span><span class="sc">${</span>s<span class="op">.</span><span class="at">dash</span> <span class="op">??</span> <span class="st">""</span><span class="sc">}</span><span class="vs">" d="</span><span class="sc">${</span><span class="st">"M"</span> <span class="op">+</span> s<span class="op">.</span><span class="at">points</span><span class="op">.</span><span class="fu">map</span>(p <span class="kw">=&gt;</span> <span class="fu">X</span>(p<span class="op">.</span><span class="at">x</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>) <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> <span class="fu">Y</span>(p<span class="op">.</span><span class="at">y</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>))<span class="op">.</span><span class="fu">join</span>(<span class="st">"L"</span>)<span class="sc">}</span><span class="vs">" /&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/svg&gt;`</span><span class="op">;</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;figure class="chart"&gt;</span><span class="sc">${</span>chart<span class="sc">}${</span><span class="fu">legend</span>(series)<span class="sc">}</span><span class="vs">&lt;/figure&gt;`</span><span class="op">;</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="62" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 61;"><span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>columnChart <span class="op">=</span> <span class="kw">function</span>(bars<span class="op">,</span> {width <span class="op">=</span> <span class="dv">480</span><span class="op">,</span> height <span class="op">=</span> <span class="dv">300</span><span class="op">,</span> xlabel <span class="op">=</span> <span class="st">""</span><span class="op">,</span> ylabel <span class="op">=</span> <span class="st">""</span><span class="op">,</span> ymax <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> pct <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> label <span class="op">=</span> <span class="st">""</span>} <span class="op">=</span> {}) {</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> m <span class="op">=</span> {<span class="dt">t</span><span class="op">:</span> <span class="dv">14</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">14</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> <span class="dv">44</span><span class="op">,</span> <span class="dt">l</span><span class="op">:</span> <span class="dv">56</span>}<span class="op">;</span></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> iw <span class="op">=</span> width <span class="op">-</span> m<span class="op">.</span><span class="at">l</span> <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="op">,</span> ih <span class="op">=</span> height <span class="op">-</span> m<span class="op">.</span><span class="at">t</span> <span class="op">-</span> m<span class="op">.</span><span class="at">b</span><span class="op">;</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> n <span class="op">=</span> bars<span class="op">.</span><span class="at">length</span><span class="op">,</span> bw <span class="op">=</span> iw <span class="op">/</span> n<span class="op">;</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> Y <span class="op">=</span> v <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> ih <span class="op">-</span> v <span class="op">/</span> ymax <span class="op">*</span> ih<span class="op">;</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fmt <span class="op">=</span> v <span class="kw">=&gt;</span> pct <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(v <span class="op">*</span> <span class="dv">100</span>) <span class="op">+</span> <span class="st">"%"</span> <span class="op">:</span> <span class="bu">String</span>(v)<span class="op">;</span></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> yt <span class="op">=</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span>]<span class="op">.</span><span class="fu">map</span>(i <span class="kw">=&gt;</span> i <span class="op">*</span> ymax <span class="op">/</span> <span class="dv">4</span>)<span class="op">;</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> every <span class="op">=</span> n <span class="op">&gt;</span> <span class="dv">14</span> <span class="op">?</span> <span class="dv">5</span> <span class="op">:</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;figure class="chart"&gt;</span><span class="sc">${</span><span class="fu">svg</span><span class="vs">`&lt;svg viewBox="0 0 </span><span class="sc">${</span>width<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>height<span class="sc">}</span><span class="vs">" role="img" aria-label="</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">" style="width:100%;height:auto"&gt;</span></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>yt<span class="op">.</span><span class="fu">map</span>(v <span class="kw">=&gt;</span> <span class="fu">svg</span><span class="vs">`&lt;g&gt;&lt;line class="grid" x1="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span><span class="sc">}</span><span class="vs">" x2="</span><span class="sc">${</span>width <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="sc">}</span><span class="vs">" y1="</span><span class="sc">${</span><span class="fu">Y</span>(v)<span class="sc">}</span><span class="vs">" y2="</span><span class="sc">${</span><span class="fu">Y</span>(v)<span class="sc">}</span><span class="vs">" /&gt;&lt;text class="tick" x="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span> <span class="op">-</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(v) <span class="op">+</span> <span class="dv">4</span><span class="sc">}</span><span class="vs">" text-anchor="end"&gt;</span><span class="sc">${</span><span class="fu">fmt</span>(v)<span class="sc">}</span><span class="vs">&lt;/text&gt;&lt;/g&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>bars<span class="op">.</span><span class="fu">map</span>((b<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">svg</span><span class="vs">`&lt;g&gt;&lt;rect class="</span><span class="sc">${</span>b<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">" x="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span> <span class="op">+</span> i <span class="op">*</span> bw <span class="op">+</span> bw <span class="op">*</span> <span class="fl">0.12</span><span class="sc">}</span><span class="vs">" width="</span><span class="sc">${</span>bw <span class="op">*</span> <span class="fl">0.76</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span><span class="fu">Y</span>(b<span class="op">.</span><span class="at">y</span>)<span class="sc">}</span><span class="vs">" height="</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> ih <span class="op">-</span> <span class="fu">Y</span>(b<span class="op">.</span><span class="at">y</span>))<span class="sc">}</span><span class="vs">" /&gt;</span><span class="sc">${</span>i <span class="op">%</span> every <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="fu">svg</span><span class="vs">`&lt;text class="tick" x="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span> <span class="op">+</span> i <span class="op">*</span> bw <span class="op">+</span> bw <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>height <span class="op">-</span> m<span class="op">.</span><span class="at">b</span> <span class="op">+</span> <span class="dv">18</span><span class="sc">}</span><span class="vs">" text-anchor="middle"&gt;</span><span class="sc">${</span>b<span class="op">.</span><span class="at">x</span><span class="sc">}</span><span class="vs">&lt;/text&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/g&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text class="axis" x="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">l</span> <span class="op">+</span> iw <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>height <span class="op">-</span> <span class="dv">6</span><span class="sc">}</span><span class="vs">" text-anchor="middle"&gt;</span><span class="sc">${</span>xlabel<span class="sc">}</span><span class="vs">&lt;/text&gt;</span></span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;text class="axis" transform="</span><span class="sc">${</span><span class="vs">`translate(14 </span><span class="sc">${</span>m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> ih <span class="op">/</span> <span class="dv">2</span><span class="sc">}</span><span class="vs">) rotate(-90)`</span><span class="sc">}</span><span class="vs">" text-anchor="middle"&gt;</span><span class="sc">${</span>ylabel<span class="sc">}</span><span class="vs">&lt;/text&gt;</span></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/svg&gt;`</span><span class="sc">}</span><span class="vs">&lt;/figure&gt;`</span><span class="op">;</span></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="74" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>barRows <span class="op">=</span> <span class="kw">function</span>(items<span class="op">,</span> {width <span class="op">=</span> <span class="dv">480</span><span class="op">,</span> label <span class="op">=</span> <span class="st">""</span>} <span class="op">=</span> {}) {</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rowH <span class="op">=</span> <span class="dv">44</span><span class="op">,</span> lw <span class="op">=</span> <span class="dv">140</span><span class="op">,</span> m <span class="op">=</span> {<span class="dt">t</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span> <span class="dt">b</span><span class="op">:</span> <span class="dv">6</span>}<span class="op">;</span></span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> height <span class="op">=</span> m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> m<span class="op">.</span><span class="at">b</span> <span class="op">+</span> items<span class="op">.</span><span class="at">length</span> <span class="op">*</span> rowH<span class="op">;</span></span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> iw <span class="op">=</span> width <span class="op">-</span> lw <span class="op">-</span> m<span class="op">.</span><span class="at">r</span><span class="op">;</span></span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;figure class="chart"&gt;</span><span class="sc">${</span><span class="fu">svg</span><span class="vs">`&lt;svg viewBox="0 0 </span><span class="sc">${</span>width<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>height<span class="sc">}</span><span class="vs">" role="img" aria-label="</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">" style="width:100%;height:auto"&gt;</span></span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span>items<span class="op">.</span><span class="fu">map</span>((d<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">svg</span><span class="vs">`&lt;g&gt;&lt;text class="axis" x="</span><span class="sc">${</span>lw <span class="op">-</span> <span class="dv">10</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> i <span class="op">*</span> rowH <span class="op">+</span> <span class="dv">27</span><span class="sc">}</span><span class="vs">" text-anchor="end"&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs">&lt;/text&gt;</span></span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;rect class="track" x="</span><span class="sc">${</span>lw<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> i <span class="op">*</span> rowH <span class="op">+</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">" width="</span><span class="sc">${</span>iw<span class="sc">}</span><span class="vs">" height="26" rx="4" /&gt;</span></span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;rect class="</span><span class="sc">${</span>d<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">" x="</span><span class="sc">${</span>lw<span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> i <span class="op">*</span> rowH <span class="op">+</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">" width="</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> d<span class="op">.</span><span class="at">value</span> <span class="op">*</span> iw)<span class="sc">}</span><span class="vs">" height="26" rx="4" /&gt;</span></span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;text class="val" x="</span><span class="sc">${</span>lw <span class="op">+</span> iw <span class="op">+</span> <span class="dv">8</span><span class="sc">}</span><span class="vs">" y="</span><span class="sc">${</span>m<span class="op">.</span><span class="at">t</span> <span class="op">+</span> i <span class="op">*</span> rowH <span class="op">+</span> <span class="dv">27</span><span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>(d<span class="op">.</span><span class="at">value</span> <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="st">"."</span><span class="op">,</span> <span class="st">","</span>)<span class="sc">}</span><span class="vs">%&lt;/text&gt;&lt;/g&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/svg&gt;`</span><span class="sc">}</span><span class="vs">&lt;/figure&gt;`</span><span class="op">;</span></span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="controls">
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="79" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 78;"><span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>viewof n <span class="op">=</span> <span class="fu">slider</span>(<span class="st">"Aantal verbonden AI-agents"</span><span class="op">,</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span>})</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="0" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb8-0"><a href="#cb8-0" aria-hidden="true" tabindex="-1"></a>viewof p <span class="op">=</span> <span class="fu">slider</span>(<span class="st">"Kans dat een agent de verstopte instructie volgt"</span><span class="op">,</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">95</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span> <span class="dt">suffix</span><span class="op">:</span> <span class="st">"%"</span>})</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="0" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb9-0"><a href="#cb9-0" aria-hidden="true" tabindex="-1"></a>viewof d <span class="op">=</span> <span class="fu">slider</span>(<span class="st">"Kans dat het blauwe team het per stap opmerkt"</span><span class="op">,</span> {<span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">60</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">suffix</span><span class="op">:</span> <span class="st">"%"</span>})</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="1" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>all <span class="op">=</span> <span class="fu">transpose</span>(hj)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cur <span class="op">=</span> all<span class="op">.</span><span class="fu">find</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">p</span> <span class="op">===</span> p <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">d</span> <span class="op">===</span> d)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> all<span class="op">.</span><span class="fu">find</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">p</span> <span class="op">===</span> p <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">d</span> <span class="op">===</span> <span class="dv">0</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">barRows</span>([</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Bestand lekt"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> cur<span class="op">.</span><span class="at">leak</span><span class="op">,</span> <span class="dt">cls</span><span class="op">:</span> <span class="st">"warn"</span>}<span class="op">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Betaling gaat uit"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> cur<span class="op">.</span><span class="at">pay</span><span class="op">,</span> <span class="dt">cls</span><span class="op">:</span> <span class="st">"bad"</span>}<span class="op">,</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Opgemerkt"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> cur<span class="op">.</span><span class="at">caught</span><span class="op">,</span> <span class="dt">cls</span><span class="op">:</span> <span class="st">"good"</span>}</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="vs">`Uit 10.000 runs: bestand lekt </span><span class="sc">${</span>(cur<span class="op">.</span><span class="at">leak</span><span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%, betaling gaat uit </span><span class="sc">${</span>(cur<span class="op">.</span><span class="at">pay</span><span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%, opgemerkt </span><span class="sc">${</span>(cur<span class="op">.</span><span class="at">caught</span><span class="op">*</span><span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%.`</span>})</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-9-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="0" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb11-0"><a href="#cb11-0" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="readout"&gt;Zonder opmerken gaat er in &lt;strong&gt;</span><span class="sc">${</span>(base<span class="op">.</span><span class="at">pay</span> <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="st">"."</span><span class="op">,</span> <span class="st">","</span>)<span class="sc">}</span><span class="vs">%&lt;/strong&gt; van de runs een betaling uit. Met jouw instelling is dat &lt;strong&gt;</span><span class="sc">${</span>(cur<span class="op">.</span><span class="at">pay</span> <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="st">"."</span><span class="op">,</span> <span class="st">","</span>)<span class="sc">}</span><span class="vs">%&lt;/strong&gt;.&lt;/p&gt;`</span></span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold hidden">
+<summary>R-code bekijken</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="0" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb12-0"><a href="#cb12-0" aria-hidden="true" tabindex="-1"></a><span class="fu">lineChart</span>([</span>
+<span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Betaling gaat uit"</span><span class="op">,</span> <span class="dt">cls</span><span class="op">:</span> <span class="st">"s3"</span><span class="op">,</span> <span class="dt">points</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">,</span> <span class="dv">40</span><span class="op">,</span> <span class="dv">50</span><span class="op">,</span> <span class="dv">60</span>]<span class="op">.</span><span class="fu">map</span>(dd <span class="kw">=&gt;</span> ({<span class="dt">x</span><span class="op">:</span> dd<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> all<span class="op">.</span><span class="fu">find</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">p</span> <span class="op">===</span> p <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">d</span> <span class="op">===</span> dd)<span class="op">.</span><span class="at">pay</span> <span class="op">*</span> <span class="dv">100</span>}))}<span class="op">,</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"Bestand lekt"</span><span class="op">,</span> <span class="dt">cls</span><span class="op">:</span> <span class="st">"s2"</span><span class="op">,</span> <span class="dt">dash</span><span class="op">:</span> <span class="st">"8 4"</span><span class="op">,</span> <span class="dt">points</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">,</span> <span class="dv">40</span><span class="op">,</span> <span class="dv">50</span><span class="op">,</span> <span class="dv">60</span>]<span class="op">.</span><span class="fu">map</span>(dd <span class="kw">=&gt;</span> ({<span class="dt">x</span><span class="op">:</span> dd<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> all<span class="op">.</span><span class="fu">find</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">n</span> <span class="op">===</span> n <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">p</span> <span class="op">===</span> p <span class="op">&amp;&amp;</span> r<span class="op">.</span><span class="at">d</span> <span class="op">===</span> dd)<span class="op">.</span><span class="at">leak</span> <span class="op">*</span> <span class="dv">100</span>}))}</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>]<span class="op">,</span> {<span class="dt">xlabel</span><span class="op">:</span> <span class="st">"kans dat het blauwe team het per stap opmerkt (%)"</span><span class="op">,</span> <span class="dt">ylabel</span><span class="op">:</span> <span class="st">"% van de runs"</span><span class="op">,</span> <span class="dt">ymax</span><span class="op">:</span> <span class="dv">100</span><span class="op">,</span> <span class="dt">xticks</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">40</span><span class="op">,</span> <span class="dv">60</span>]<span class="op">,</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">label</span><span class="op">:</span> <span class="st">"Hoe vaak er een bestand lekt of een betaling uitgaat, afhankelijk van hoe vaak het blauwe team het opmerkt."</span>})</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-11" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<h2 id="wat-zie-je">Wat zie je?</h2>
+<p>Hoe meer agents achter elkaar hangen, hoe kleiner de kans dat de instructie helemaal doorkomt, tenzij elke agent hem bijna altijd volgt. Elke stap geeft het blauwe team een nieuwe kans om in te grijpen. En een agent die vaak meegaat, maakt alle schakels erna kwetsbaar.</p>
+<p>De getallen zijn verzonnen. Het is een rekenmodel, geen meting. In de echte simulatie bouwen we een (verzonnen) loket met echte AI en publiceren we elke uitkomst, ook de slechte.</p>
+<h2 id="wat-dit-niet-kan-vertellen">Wat dit niet kan vertellen</h2>
+<ul>
+<li>Hoe vaak echte AI-systemen een verstopte opdracht volgen.</li>
+<li>Of agents die hetzelfde AI-model gebruiken samen kwetsbaar zijn. Hier zijn alle agents onafhankelijk.</li>
+<li>Hoe goed echte detectie werkt.</li>
+</ul>
+<p>Het volledige ontwerp staat in <a href="https://github.com/kamitor/mait/blob/main/simulaties/DESIGN.md">DESIGN.md</a>.</p>
+<p><em>Waarom dit bij MAIT hoort:</em> zo oefenen we aanvallen veilig. Bekijk ook <a href="/mait/simulaties/logistics-hub/">The Logistics Hub</a> of <a href="/mait/simulaties/truck-factory/">The Truck Factory</a>.</p>
+<p>
+<a class="btn" href="/mait/simulaties/">Alle simulaties</a>
+</p>
+
+</main>
+<footer class="site"><div class="wrap">
+  <p><strong>MAIT</strong> (Making AI Trustworthy) is een stichting in oprichting. Er is nog geen bestuur, KvK-nummer of ANBI-status.</p>
+  <p>Deze pagina's gebruiken geen cookies, geen tracking en geen scripts of lettertypen van anderen. De berekeningen zijn vooraf gedaan met R; de schuiven werken in je eigen browser.</p>
+  <p><a href="/mait/simulaties/">Alle simulaties</a> · <a href="/mait/">Naar de website</a></p>
+</div></footer>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNsaWRlciA9IGZ1bmN0aW9uKGxhYmVsLCB7bWluLCBtYXgsIHN0ZXAgPSAxLCB2YWx1ZSwgc3VmZml4ID0gXCJcIn0pIHtcbiAgY29uc3QgaW5wdXQgPSBodG1sYDxpbnB1dCB0eXBlPVwicmFuZ2VcIiBtaW49XCIke21pbn1cIiBtYXg9XCIke21heH1cIiBzdGVwPVwiJHtzdGVwfVwiIHZhbHVlPVwiJHt2YWx1ZX1cIj5gO1xuICBjb25zdCBvdXQgPSBodG1sYDxvdXRwdXQ+JHt2YWx1ZX0ke3N1ZmZpeH08L291dHB1dD5gO1xuICBjb25zdCBmb3JtID0gaHRtbGA8ZGl2IGNsYXNzPVwic2xpZGVyXCI+PGxhYmVsPiR7bGFiZWx9OiA8c3Ryb25nPiR7b3V0fTwvc3Ryb25nPjwvbGFiZWw+JHtpbnB1dH08L2Rpdj5gO1xuICBmb3JtLnZhbHVlID0gK3ZhbHVlO1xuICBpbnB1dC5hZGRFdmVudExpc3RlbmVyKFwiaW5wdXRcIiwgKCkgPT4ge1xuICAgIGZvcm0udmFsdWUgPSAraW5wdXQudmFsdWU7XG4gICAgb3V0LnZhbHVlID0gaW5wdXQudmFsdWUgKyBzdWZmaXg7XG4gICAgZm9ybS5kaXNwYXRjaEV2ZW50KG5ldyBDdXN0b21FdmVudChcImlucHV0XCIsIHtidWJibGVzOiB0cnVlfSkpO1xuICB9KTtcbiAgcmV0dXJuIGZvcm07XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsZWdlbmQgPSBmdW5jdGlvbihpdGVtcykge1xuICByZXR1cm4gaHRtbGA8dWwgY2xhc3M9XCJsZWdlbmRcIj4ke2l0ZW1zLm1hcChkID0+IGh0bWxgPGxpPjxzdmcgd2lkdGg9XCIzNFwiIGhlaWdodD1cIjEwXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCI+PGxpbmUgeDE9XCIxXCIgeDI9XCIzM1wiIHkxPVwiNVwiIHkyPVwiNVwiIGNsYXNzPVwiJHtkLmNsc31cIiBzdHJva2Utd2lkdGg9XCIzXCIgc3Ryb2tlLWRhc2hhcnJheT1cIiR7ZC5kYXNoID8/IFwiXCJ9XCIgLz48L3N2Zz4gJHtkLm5hbWV9PC9saT5gKX08L3VsPmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsaW5lQ2hhcnQgPSBmdW5jdGlvbihzZXJpZXMsIHt3aWR0aCA9IDQ4MCwgaGVpZ2h0ID0gMzQwLCB4bGFiZWwgPSBcIlwiLCB5bGFiZWwgPSBcIlwiLCB5bWF4LCB4dGlja3MsIHJlZiA9IG51bGwsIGxhYmVsID0gXCJcIn0gPSB7fSkge1xuICBjb25zdCBtID0ge3Q6IDE0LCByOiAxNCwgYjogNDQsIGw6IDU2fTtcbiAgY29uc3QgaXcgPSB3aWR0aCAtIG0ubCAtIG0uciwgaWggPSBoZWlnaHQgLSBtLnQgLSBtLmI7XG4gIGNvbnN0IHhzID0gc2VyaWVzLmZsYXRNYXAocyA9PiBzLnBvaW50cy5tYXAocCA9PiBwLngpKTtcbiAgY29uc3QgeDAgPSBNYXRoLm1pbiguLi54cyksIHgxID0gTWF0aC5tYXgoLi4ueHMpO1xuICBjb25zdCB5MSA9IHltYXggPz8gTWF0aC5tYXgoLi4uc2VyaWVzLmZsYXRNYXAocyA9PiBzLnBvaW50cy5tYXAocCA9PiBwLnkpKSwgcmVmID8gcmVmLnkgOiAwKSAqIDEuMDg7XG4gIGNvbnN0IFggPSB4ID0+IG0ubCArICh4IC0geDApIC8gKHgxIC0geDApICogaXc7XG4gIGNvbnN0IFkgPSB5ID0+IG0udCArIGloIC0geSAvIHkxICogaWg7XG4gIGNvbnN0IHl0ID0gWzAsIDEsIDIsIDMsIDRdLm1hcChpID0+IGkgKiB5MSAvIDQpO1xuICBjb25zdCB4dCA9IHh0aWNrcyA/PyBbeDAsIE1hdGgucm91bmQoKHgwICsgeDEpIC8gMiksIHgxXTtcbiAgY29uc3QgZm10ID0gdiA9PiBNYXRoLnJvdW5kKHYpLnRvTG9jYWxlU3RyaW5nKFwibmwtTkxcIik7XG4gIGNvbnN0IGNoYXJ0ID0gc3ZnYDxzdmcgdmlld0JveD1cIjAgMCAke3dpZHRofSAke2hlaWdodH1cIiByb2xlPVwiaW1nXCIgYXJpYS1sYWJlbD1cIiR7bGFiZWx9XCIgc3R5bGU9XCJ3aWR0aDoxMDAlO2hlaWdodDphdXRvXCI+XG4gICAgJHt5dC5tYXAodiA9PiBzdmdgPGc+PGxpbmUgY2xhc3M9XCJncmlkXCIgeDE9XCIke20ubH1cIiB4Mj1cIiR7d2lkdGggLSBtLnJ9XCIgeTE9XCIke1kodil9XCIgeTI9XCIke1kodil9XCIgLz48dGV4dCBjbGFzcz1cInRpY2tcIiB4PVwiJHttLmwgLSA4fVwiIHk9XCIke1kodikgKyA0fVwiIHRleHQtYW5jaG9yPVwiZW5kXCI+JHtmbXQodil9PC90ZXh0PjwvZz5gKX1cbiAgICAke3h0Lm1hcCh2ID0+IHN2Z2A8dGV4dCBjbGFzcz1cInRpY2tcIiB4PVwiJHtYKHYpfVwiIHk9XCIke2hlaWdodCAtIG0uYiArIDE4fVwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCI+JHt2fTwvdGV4dD5gKX1cbiAgICA8dGV4dCBjbGFzcz1cImF4aXNcIiB4PVwiJHttLmwgKyBpdyAvIDJ9XCIgeT1cIiR7aGVpZ2h0IC0gNn1cIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiPiR7eGxhYmVsfTwvdGV4dD5cbiAgICA8dGV4dCBjbGFzcz1cImF4aXNcIiB0cmFuc2Zvcm09XCIke2B0cmFuc2xhdGUoMTQgJHttLnQgKyBpaCAvIDJ9KSByb3RhdGUoLTkwKWB9XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIj4ke3lsYWJlbH08L3RleHQ+XG4gICAgJHtyZWYgPyBzdmdgPGc+PGxpbmUgY2xhc3M9XCJyZWZcIiB4MT1cIiR7bS5sfVwiIHgyPVwiJHt3aWR0aCAtIG0ucn1cIiB5MT1cIiR7WShyZWYueSl9XCIgeTI9XCIke1kocmVmLnkpfVwiIHN0cm9rZS1kYXNoYXJyYXk9XCIyIDVcIiAvPjx0ZXh0IGNsYXNzPVwidGlja1wiIHg9XCIke3dpZHRoIC0gbS5yfVwiIHk9XCIke1kocmVmLnkpIC0gNn1cIiB0ZXh0LWFuY2hvcj1cImVuZFwiPiR7cmVmLmxhYmVsfTwvdGV4dD48L2c+YCA6IFwiXCJ9XG4gICAgJHtzZXJpZXMubWFwKHMgPT4gc3ZnYDxwYXRoIGNsYXNzPVwiJHtzLmNsc31cIiBmaWxsPVwibm9uZVwiIHN0cm9rZS13aWR0aD1cIjIuNlwiIHN0cm9rZS1saW5lam9pbj1cInJvdW5kXCIgc3Ryb2tlLWRhc2hhcnJheT1cIiR7cy5kYXNoID8/IFwiXCJ9XCIgZD1cIiR7XCJNXCIgKyBzLnBvaW50cy5tYXAocCA9PiBYKHAueCkudG9GaXhlZCgxKSArIFwiIFwiICsgWShwLnkpLnRvRml4ZWQoMSkpLmpvaW4oXCJMXCIpfVwiIC8+YCl9XG4gIDwvc3ZnPmA7XG4gIHJldHVybiBodG1sYDxmaWd1cmUgY2xhc3M9XCJjaGFydFwiPiR7Y2hhcnR9JHtsZWdlbmQoc2VyaWVzKX08L2ZpZ3VyZT5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiY29sdW1uQ2hhcnQgPSBmdW5jdGlvbihiYXJzLCB7d2lkdGggPSA0ODAsIGhlaWdodCA9IDMwMCwgeGxhYmVsID0gXCJcIiwgeWxhYmVsID0gXCJcIiwgeW1heCA9IDEsIHBjdCA9IHRydWUsIGxhYmVsID0gXCJcIn0gPSB7fSkge1xuICBjb25zdCBtID0ge3Q6IDE0LCByOiAxNCwgYjogNDQsIGw6IDU2fTtcbiAgY29uc3QgaXcgPSB3aWR0aCAtIG0ubCAtIG0uciwgaWggPSBoZWlnaHQgLSBtLnQgLSBtLmI7XG4gIGNvbnN0IG4gPSBiYXJzLmxlbmd0aCwgYncgPSBpdyAvIG47XG4gIGNvbnN0IFkgPSB2ID0+IG0udCArIGloIC0gdiAvIHltYXggKiBpaDtcbiAgY29uc3QgZm10ID0gdiA9PiBwY3QgPyBNYXRoLnJvdW5kKHYgKiAxMDApICsgXCIlXCIgOiBTdHJpbmcodik7XG4gIGNvbnN0IHl0ID0gWzAsIDEsIDIsIDMsIDRdLm1hcChpID0+IGkgKiB5bWF4IC8gNCk7XG4gIGNvbnN0IGV2ZXJ5ID0gbiA+IDE0ID8gNSA6IDE7XG4gIHJldHVybiBodG1sYDxmaWd1cmUgY2xhc3M9XCJjaGFydFwiPiR7c3ZnYDxzdmcgdmlld0JveD1cIjAgMCAke3dpZHRofSAke2hlaWdodH1cIiByb2xlPVwiaW1nXCIgYXJpYS1sYWJlbD1cIiR7bGFiZWx9XCIgc3R5bGU9XCJ3aWR0aDoxMDAlO2hlaWdodDphdXRvXCI+XG4gICAgJHt5dC5tYXAodiA9PiBzdmdgPGc+PGxpbmUgY2xhc3M9XCJncmlkXCIgeDE9XCIke20ubH1cIiB4Mj1cIiR7d2lkdGggLSBtLnJ9XCIgeTE9XCIke1kodil9XCIgeTI9XCIke1kodil9XCIgLz48dGV4dCBjbGFzcz1cInRpY2tcIiB4PVwiJHttLmwgLSA4fVwiIHk9XCIke1kodikgKyA0fVwiIHRleHQtYW5jaG9yPVwiZW5kXCI+JHtmbXQodil9PC90ZXh0PjwvZz5gKX1cbiAgICAke2JhcnMubWFwKChiLCBpKSA9PiBzdmdgPGc+PHJlY3QgY2xhc3M9XCIke2IuY2xzfVwiIHg9XCIke20ubCArIGkgKiBidyArIGJ3ICogMC4xMn1cIiB3aWR0aD1cIiR7YncgKiAwLjc2fVwiIHk9XCIke1koYi55KX1cIiBoZWlnaHQ9XCIke01hdGgubWF4KDAsIG0udCArIGloIC0gWShiLnkpKX1cIiAvPiR7aSAlIGV2ZXJ5ID09PSAwID8gc3ZnYDx0ZXh0IGNsYXNzPVwidGlja1wiIHg9XCIke20ubCArIGkgKiBidyArIGJ3IC8gMn1cIiB5PVwiJHtoZWlnaHQgLSBtLmIgKyAxOH1cIiB0ZXh0LWFuY2hvcj1cIm1pZGRsZVwiPiR7Yi54fTwvdGV4dD5gIDogXCJcIn08L2c+YCl9XG4gICAgPHRleHQgY2xhc3M9XCJheGlzXCIgeD1cIiR7bS5sICsgaXcgLyAyfVwiIHk9XCIke2hlaWdodCAtIDZ9XCIgdGV4dC1hbmNob3I9XCJtaWRkbGVcIj4ke3hsYWJlbH08L3RleHQ+XG4gICAgPHRleHQgY2xhc3M9XCJheGlzXCIgdHJhbnNmb3JtPVwiJHtgdHJhbnNsYXRlKDE0ICR7bS50ICsgaWggLyAyfSkgcm90YXRlKC05MClgfVwiIHRleHQtYW5jaG9yPVwibWlkZGxlXCI+JHt5bGFiZWx9PC90ZXh0PlxuICA8L3N2Zz5gfTwvZmlndXJlPmA7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJiYXJSb3dzID0gZnVuY3Rpb24oaXRlbXMsIHt3aWR0aCA9IDQ4MCwgbGFiZWwgPSBcIlwifSA9IHt9KSB7XG4gIGNvbnN0IHJvd0ggPSA0NCwgbHcgPSAxNDAsIG0gPSB7dDogNiwgcjogNjAsIGI6IDZ9O1xuICBjb25zdCBoZWlnaHQgPSBtLnQgKyBtLmIgKyBpdGVtcy5sZW5ndGggKiByb3dIO1xuICBjb25zdCBpdyA9IHdpZHRoIC0gbHcgLSBtLnI7XG4gIHJldHVybiBodG1sYDxmaWd1cmUgY2xhc3M9XCJjaGFydFwiPiR7c3ZnYDxzdmcgdmlld0JveD1cIjAgMCAke3dpZHRofSAke2hlaWdodH1cIiByb2xlPVwiaW1nXCIgYXJpYS1sYWJlbD1cIiR7bGFiZWx9XCIgc3R5bGU9XCJ3aWR0aDoxMDAlO2hlaWdodDphdXRvXCI+XG4gICAgJHtpdGVtcy5tYXAoKGQsIGkpID0+IHN2Z2A8Zz48dGV4dCBjbGFzcz1cImF4aXNcIiB4PVwiJHtsdyAtIDEwfVwiIHk9XCIke20udCArIGkgKiByb3dIICsgMjd9XCIgdGV4dC1hbmNob3I9XCJlbmRcIj4ke2QubmFtZX08L3RleHQ+XG4gICAgICA8cmVjdCBjbGFzcz1cInRyYWNrXCIgeD1cIiR7bHd9XCIgeT1cIiR7bS50ICsgaSAqIHJvd0ggKyA4fVwiIHdpZHRoPVwiJHtpd31cIiBoZWlnaHQ9XCIyNlwiIHJ4PVwiNFwiIC8+XG4gICAgICA8cmVjdCBjbGFzcz1cIiR7ZC5jbHN9XCIgeD1cIiR7bHd9XCIgeT1cIiR7bS50ICsgaSAqIHJvd0ggKyA4fVwiIHdpZHRoPVwiJHtNYXRoLm1heCgxLCBkLnZhbHVlICogaXcpfVwiIGhlaWdodD1cIjI2XCIgcng9XCI0XCIgLz5cbiAgICAgIDx0ZXh0IGNsYXNzPVwidmFsXCIgeD1cIiR7bHcgKyBpdyArIDh9XCIgeT1cIiR7bS50ICsgaSAqIHJvd0ggKyAyN31cIj4keyhkLnZhbHVlICogMTAwKS50b0ZpeGVkKDEpLnJlcGxhY2UoXCIuXCIsIFwiLFwiKX0lPC90ZXh0PjwvZz5gKX1cbiAgPC9zdmc+YH08L2ZpZ3VyZT5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG4gPSBzbGlkZXIoXCJBYW50YWwgdmVyYm9uZGVuIEFJLWFnZW50c1wiLCB7bWluOiAzLCBtYXg6IDYsIHN0ZXA6IDEsIHZhbHVlOiA0fSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwID0gc2xpZGVyKFwiS2FucyBkYXQgZWVuIGFnZW50IGRlIHZlcnN0b3B0ZSBpbnN0cnVjdGllIHZvbGd0XCIsIHttaW46IDUsIG1heDogOTUsIHN0ZXA6IDUsIHZhbHVlOiA0MCwgc3VmZml4OiBcIiVcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTgiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgZCA9IHNsaWRlcihcIkthbnMgZGF0IGhldCBibGF1d2UgdGVhbSBoZXQgcGVyIHN0YXAgb3BtZXJrdFwiLCB7bWluOiAwLCBtYXg6IDYwLCBzdGVwOiAxMCwgdmFsdWU6IDIwLCBzdWZmaXg6IFwiJVwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImFsbCA9IHRyYW5zcG9zZShoailcbmN1ciA9IGFsbC5maW5kKHIgPT4gci5uID09PSBuICYmIHIucCA9PT0gcCAmJiByLmQgPT09IGQpXG5iYXNlID0gYWxsLmZpbmQociA9PiByLm4gPT09IG4gJiYgci5wID09PSBwICYmIHIuZCA9PT0gMClcbmJhclJvd3MoW1xuICB7bmFtZTogXCJCZXN0YW5kIGxla3RcIiwgdmFsdWU6IGN1ci5sZWFrLCBjbHM6IFwid2FyblwifSxcbiAge25hbWU6IFwiQmV0YWxpbmcgZ2FhdCB1aXRcIiwgdmFsdWU6IGN1ci5wYXksIGNsczogXCJiYWRcIn0sXG4gIHtuYW1lOiBcIk9wZ2VtZXJrdFwiLCB2YWx1ZTogY3VyLmNhdWdodCwgY2xzOiBcImdvb2RcIn1cbl0sIHtsYWJlbDogYFVpdCAxMC4wMDAgcnVuczogYmVzdGFuZCBsZWt0ICR7KGN1ci5sZWFrKjEwMCkudG9GaXhlZCgxKX0lLCBiZXRhbGluZyBnYWF0IHVpdCAkeyhjdXIucGF5KjEwMCkudG9GaXhlZCgxKX0lLCBvcGdlbWVya3QgJHsoY3VyLmNhdWdodCoxMDApLnRvRml4ZWQoMSl9JS5gfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMTAiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJodG1sYDxwIGNsYXNzPVwicmVhZG91dFwiPlpvbmRlciBvcG1lcmtlbiBnYWF0IGVyIGluIDxzdHJvbmc+JHsoYmFzZS5wYXkgKiAxMDApLnRvRml4ZWQoMSkucmVwbGFjZShcIi5cIiwgXCIsXCIpfSU8L3N0cm9uZz4gdmFuIGRlIHJ1bnMgZWVuIGJldGFsaW5nIHVpdC4gTWV0IGpvdXcgaW5zdGVsbGluZyBpcyBkYXQgPHN0cm9uZz4keyhjdXIucGF5ICogMTAwKS50b0ZpeGVkKDEpLnJlcGxhY2UoXCIuXCIsIFwiLFwiKX0lPC9zdHJvbmc+LjwvcD5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTExIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibGluZUNoYXJ0KFtcbiAge25hbWU6IFwiQmV0YWxpbmcgZ2FhdCB1aXRcIiwgY2xzOiBcInMzXCIsIHBvaW50czogWzAsIDEwLCAyMCwgMzAsIDQwLCA1MCwgNjBdLm1hcChkZCA9PiAoe3g6IGRkLCB5OiBhbGwuZmluZChyID0+IHIubiA9PT0gbiAmJiByLnAgPT09IHAgJiYgci5kID09PSBkZCkucGF5ICogMTAwfSkpfSxcbiAge25hbWU6IFwiQmVzdGFuZCBsZWt0XCIsIGNsczogXCJzMlwiLCBkYXNoOiBcIjggNFwiLCBwb2ludHM6IFswLCAxMCwgMjAsIDMwLCA0MCwgNTAsIDYwXS5tYXAoZGQgPT4gKHt4OiBkZCwgeTogYWxsLmZpbmQociA9PiByLm4gPT09IG4gJiYgci5wID09PSBwICYmIHIuZCA9PT0gZGQpLmxlYWsgKiAxMDB9KSl9XG5dLCB7eGxhYmVsOiBcImthbnMgZGF0IGhldCBibGF1d2UgdGVhbSBoZXQgcGVyIHN0YXAgb3BtZXJrdCAoJSlcIiwgeWxhYmVsOiBcIiUgdmFuIGRlIHJ1bnNcIiwgeW1heDogMTAwLCB4dGlja3M6IFswLCAyMCwgNDAsIDYwXSxcbiAgICBsYWJlbDogXCJIb2UgdmFhayBlciBlZW4gYmVzdGFuZCBsZWt0IG9mIGVlbiBiZXRhbGluZyB1aXRnYWF0LCBhZmhhbmtlbGlqayB2YW4gaG9lIHZhYWsgaGV0IGJsYXV3ZSB0ZWFtIGhldCBvcG1lcmt0LlwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2QnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../..";
+window._ojs.paths.runtimeToRoot = "../../../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Gekopieerd!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Gekopieerd!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+
+
+
+
+</body></html>
