@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hijack-the-town",
+  "title": "Hijack the Town",
+  "n": 1,
+  "tagline": "Eén bericht, een rij AI-assistenten en een verdedigend team.",
+  "en": "One message, a chain of AI helpers and a defending team.",
+  "intro": "AI doet het werk aan het burgerloket: adreswijzigingen, uitkeringen, betalingen. Hackers sturen één gewoon bericht en proberen een bestand te laten lekken of een betaling uit te lokken. Alle mensen en bestanden zijn verzonnen.",
+  "sliders": [
+   "Hoeveel AI-agents er achter elkaar hangen (3 tot 6)",
+   "Hoe vaak een agent de verstopte opdracht volgt",
+   "Hoe vaak het blauwe team (de verdedigers) het per stap opmerkt"
+  ],
+  "shows": [
+   "Hoe vaak er een bestand lekt",
+   "Hoe vaak er een betaling uitgaat",
+   "Hoe vaak de aanval wordt opgemerkt en gestopt, en hoe dat verandert als je meer of minder let op"
+  ],
+  "learn": "Waarom verbonden AI-agents extra aandacht vragen: één overtuigde agent kan de opdracht doorgeven. En wat opmerken daaraan doet, stap voor stap.",
+  "basis": "Het scenario Hijack the Town uit het voorstel. Een Monte Carlo-berekening met vaste seed (10.000 runs per instelling), gecontroleerd met een formule.",
+  "cant": [
+   "hoe vaak echte AI-systemen verstopte opdrachten volgen",
+   "of agents met hetzelfde AI-model achter zich samen kwetsbaar zijn",
+   "hoe goed echte detectie werkt"
+  ]
+ },
+ {
+  "id": "logistics-hub",
+  "title": "The Logistics Hub",
+  "n": 2,
+  "tagline": "Eén vertraging of één aanval, en de hele keten wankelt.",
+  "en": "One delay or one attack, and the whole chain wobbles.",
+  "intro": "AI plant de containers en het geautomatiseerde transport. We zien wat één vertraging of één aanval doet met de rest van de keten.",
+  "sliders": [
+   "Hoe lang het transport tussen twee schakels duurt",
+   "Hoe snel de AI-planner zijn verwachting bijstelt",
+   "Hoe sterk elke schakel een tekort corrigeert (overreactie)",
+   "Wat er gebeurt: een vertraging of een aanval, bij welke schakel en hoe lang"
+  ],
+  "shows": [
+   "Bestellingen per schakel per week, als vier lijnen",
+   "Hoe hoog de golf wordt bij elke schakel",
+   "Hoeveel weken het duurt voor de keten weer rustig is"
+  ],
+  "learn": "Waarom een kleine schok groter wordt naarmate je verder van de klant komt. Het is het bierspel: niemand speelt vals, maar iedereen stuurt een beetje te hard bij.",
+  "basis": "Het scenario The Logistics Hub uit het voorstel, met de dynamiek van het bierspel (Sterman, 1989).",
+  "cant": [
+   "hoe echte havens of echte AI-planners zich gedragen",
+   "of AI de fout van het bierspel maakt of juist beter plant (dat testen we later in de echte simulatie)",
+   "echte kosten"
+  ],
+  "src": true
+ },
+ {
+  "id": "truck-factory",
+  "title": "The Truck Factory",
+  "n": 3,
+  "tagline": "Wat als de AI verkeerd beslist, of iemand verandert zijn opdrachten?",
+  "en": "What if the AI decides wrong, or someone changes its orders?",
+  "intro": "AI stuurt de productie van vrachtwagens aan. We zien wat er gebeurt als het een verkeerde keuze maakt, of als iemand de opdrachten verandert.",
+  "sliders": [
+   "Hoe vaak de AI een verkeerde keuze maakt",
+   "Hoe vaak iemand de opdrachten verandert",
+   "Om de hoeveel dagen een mens controleert",
+   "Hoe goed die controle een probleem vindt"
+  ],
+  "shows": [
+   "Hoeveel wagens met een gebrek er worden gemaakt",
+   "Hoeveel dagen de band stilstaat",
+   "Wat een late vangst kost, tegenover een vroege (in verzonnen punten)"
+  ],
+  "learn": "Waarom vaker controleren soms goedkoper is dan het lijkt, en wat een foute opdracht aanricht zolang niemand kijkt.",
+  "basis": "Het scenario The Truck Factory uit het voorstel. Een Monte Carlo-berekening met vaste seed, gecontroleerd met randgevallen.",
+  "cant": [
+   "echte foutenpercentages of kosten",
+   "of mensen echt zo controleren",
+   "wat er gebeurt als meerdere lijnen samenhangen"
+  ]
+ }
+]
