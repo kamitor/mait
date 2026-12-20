@@ -3,11 +3,12 @@ import { url } from '../lib/url';
 import '../styles/site.css';
 
 interface Props { title: string; description?: string; lang?: string; fullTitle?: string; }
-const { title, lang = 'nl', fullTitle: ft, description = 'MAIT (Making AI Trustworthy): een onafhankelijke plek in Nederland om AI veilig uit te proberen. Stichting in oprichting.' } = Astro.props;
+const { title, lang = 'nl', fullTitle: ft, description = 'MAIT (Making AI Trustworthy): Probeer AI uit voordat je er je hele leven aan vastzit. Een onafhankelijke plek in Nederland om AI veilig uit te proberen. Stichting in oprichting.' } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: 'wat-we-doen/', label: 'Wat we doen' },
   { href: 'werkwijze/', label: 'Werkwijze' },
+  { href: 'simulaties/', label: 'Simulaties' },
   { href: 'doe-mee/', label: 'Doe mee' },
   { href: 'partners/', label: 'Partners' },
 ];

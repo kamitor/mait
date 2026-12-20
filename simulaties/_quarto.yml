@@ -1,0 +1,21 @@
+project:
+  type: website
+  output-dir: _site
+lang: nl
+execute:
+  echo: true
+  warning: false
+format:
+  html:
+    theme: none
+    css: mait-sim.css
+    code-fold: true
+    code-summary: "R-code bekijken"
+    code-tools: false
+    toc: false
+    include-before-body: header.html
+    include-after-body: footer.html
+    page-layout: custom
+    smooth-scroll: false
+    anchor-sections: false
+    link-external-icon: false

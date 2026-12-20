@@ -1,0 +1,79 @@
+---
+title: "De stopregel: komen er genoeg vragen?"
+description: "Een rekenmodel om mee te spelen: de kans dat de proef van MAIT (Making AI Trustworthy) in zes avonden minstens tien vragen krijgt, en wat de stopregel dan zegt."
+---
+
+<p class="kicker">Simulatie 3 van 3 · Werkwijze</p>
+
+<p class="en">In English: what is the chance that the pilot gets at least ten questions in six evenings? If fewer, our stop rule says: stop, or join an existing hub.</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+## Wat je hier leert
+
+Wij zeggen vooraf wanneer we stoppen. Eén van de afgesproken redenen: **minder dan tien mensen of bedrijven nemen een vraag mee naar de proef.** Dan stoppen we, of we sluiten ons aan bij een bestaande hub.
+
+Hier kun je zien hoe dat toeval beïnvloedt. Zelfs als er gemiddeld genoeg mensen komen, kan een proef door pech onder de tien blijven. Dit rekenmodel (een Poisson-verdeling) laat zien hoe groot die kans is.
+
+<div class="tryit"><b>Probeer dit:</b> zet het gemiddeld aantal bezoekers op 2 per avond. Haal je tien vragen? Schuif dan het aandeel dat een vraag meeneemt omhoog.</div>
+
+```{r}
+#| label: model
+# Zes proefavonden. Per avond komen gemiddeld 'bezoekers' mensen of bedrijven,
+# en een deel ('aandeel') neemt een echte vraag mee.
+# Het aantal vragen in totaal is dan Poisson-verdeeld met gemiddelde 6 * bezoekers * aandeel.
+# Vereenvoudiging: iedereen telt als een ander persoon of bedrijf.
+avonden <- 6; drempel <- 10          # de afgesproken stopregel: minder dan 10 vragen
+grid <- expand.grid(bezoekers = seq(0, 10, 0.5), aandeel = seq(20, 100, 10))
+grid$kans <- round(1 - ppois(drempel - 1, avonden * grid$bezoekers * grid$aandeel / 100), 4)
+pmf <- do.call(rbind, lapply(seq_len(nrow(grid)), function(i)
+  data.frame(bezoekers = grid$bezoekers[i], aandeel = grid$aandeel[i], k = 0:25,
+             pk = round(dpois(0:25, avonden * grid$bezoekers[i] * grid$aandeel[i] / 100), 4))))
+ojs_define(kans = grid, pmf = pmf)
+```
+
+{{< include _helpers.qmd >}}
+
+::: {.controls}
+```{ojs}
+//| echo: false
+viewof bezoekers = slider("Gemiddeld aantal bezoekers per avond", {min: 0, max: 10, step: 0.5, value: 2.5})
+```
+
+```{ojs}
+//| echo: false
+viewof aandeel = slider("Aandeel dat een echte vraag meeneemt", {min: 20, max: 100, step: 10, value: 70, suffix: "%"})
+```
+:::
+
+```{ojs}
+//| echo: false
+kansRows = transpose(kans)
+cur = kansRows.find(r => r.bezoekers === bezoekers && r.aandeel === aandeel)
+verwacht = 6 * bezoekers * aandeel / 100
+bars = transpose(pmf).filter(r => r.bezoekers === bezoekers && r.aandeel === aandeel).map(r => ({x: r.k, y: r.pk, cls: r.k < 10 ? "bad" : "good"}))
+columnChart(bars, {xlabel: "aantal vragen in zes avonden (rood = onder de 10)", ylabel: "kans", ymax: Math.max(0.1, Math.ceil(Math.max(...bars.map(b => b.y)) * 20) / 20),
+  label: "Kans op elk aantal vragen in zes avonden. Staven onder de tien zijn rood."})
+```
+
+```{ojs}
+//| echo: false
+html`<p class="readout">Verwacht: <strong>${verwacht.toFixed(1).replace(".", ",")}</strong> vragen in zes avonden. Kans op <strong>minstens 10</strong>: <strong>${(cur.kans * 100).toFixed(1).replace(".", ",")}%</strong>. Kans dat de stopregel geldt (minder dan 10): <strong>${((1 - cur.kans) * 100).toFixed(1).replace(".", ",")}%</strong>.</p>`
+```
+
+```{ojs}
+//| echo: false
+lineChart([{name: "Kans op minstens 10 vragen", cls: "s1", points: kansRows.filter(r => r.aandeel === aandeel).map(r => ({x: r.bezoekers, y: r.kans * 100}))}],
+  {xlabel: "gemiddeld aantal bezoekers per avond", ylabel: "kans op minstens 10 vragen (%)", ymax: 100, xticks: [0, 2, 4, 6, 8, 10],
+   label: "Kans op minstens tien vragen, afhankelijk van het gemiddeld aantal bezoekers per avond."})
+```
+
+## Wat zie je?
+
+De kans gaat niet in één keer van 0 naar 100. Rond de grens zit een grijs gebied waar toeval beslist. Daarom kijken wij niet alleen naar één proef, maar publiceren we wat we zien. De stopregel is bedoeld om eerlijk te blijven: als er te weinig vraag is, dan zeggen we dat.
+
+De getallen zijn verzonnen. We weten pas hoeveel mensen komen als de proef draait.
+
+*Waarom dit bij MAIT hoort:* vooraf zeggen wanneer je stopt, is onderdeel van "trust, but verify". Lees meer bij [Werkwijze](/mait/werkwijze/) of bekijk ook [het bierspel](bierspel.html).
+
+[Alle simulaties](index.html){.btn}

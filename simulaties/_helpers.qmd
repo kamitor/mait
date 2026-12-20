@@ -1,0 +1,84 @@
+<!-- Gedeelde tekenhulpjes voor de OJS-cellen (geen externe bibliotheken). Wordt in elke pagina ingevoegd. -->
+
+```{ojs}
+//| echo: false
+slider = function(label, {min, max, step = 1, value, suffix = ""}) {
+  const input = html`<input type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
+  const out = html`<output>${value}${suffix}</output>`;
+  const form = html`<div class="slider"><label>${label}: <strong>${out}</strong></label>${input}</div>`;
+  form.value = +value;
+  input.addEventListener("input", () => {
+    form.value = +input.value;
+    out.value = input.value + suffix;
+    form.dispatchEvent(new CustomEvent("input", {bubbles: true}));
+  });
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
+legend = function(items) {
+  return html`<ul class="legend">${items.map(d => html`<li><svg width="34" height="10" aria-hidden="true"><line x1="1" x2="33" y1="5" y2="5" class="${d.cls}" stroke-width="3" stroke-dasharray="${d.dash ?? ""}" /></svg> ${d.name}</li>`)}</ul>`;
+}
+```
+
+```{ojs}
+//| echo: false
+lineChart = function(series, {width = 480, height = 340, xlabel = "", ylabel = "", ymax, xticks, ref = null, label = ""} = {}) {
+  const m = {t: 14, r: 14, b: 44, l: 56};
+  const iw = width - m.l - m.r, ih = height - m.t - m.b;
+  const xs = series.flatMap(s => s.points.map(p => p.x));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const y1 = ymax ?? Math.max(...series.flatMap(s => s.points.map(p => p.y)), ref ? ref.y : 0) * 1.08;
+  const X = x => m.l + (x - x0) / (x1 - x0) * iw;
+  const Y = y => m.t + ih - y / y1 * ih;
+  const yt = [0, 1, 2, 3, 4].map(i => i * y1 / 4);
+  const xt = xticks ?? [x0, Math.round((x0 + x1) / 2), x1];
+  const fmt = v => Math.round(v).toLocaleString("nl-NL");
+  const chart = svg`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}" style="width:100%;height:auto">
+    ${yt.map(v => svg`<g><line class="grid" x1="${m.l}" x2="${width - m.r}" y1="${Y(v)}" y2="${Y(v)}" /><text class="tick" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text></g>`)}
+    ${xt.map(v => svg`<text class="tick" x="${X(v)}" y="${height - m.b + 18}" text-anchor="middle">${v}</text>`)}
+    <text class="axis" x="${m.l + iw / 2}" y="${height - 6}" text-anchor="middle">${xlabel}</text>
+    <text class="axis" transform="${`translate(14 ${m.t + ih / 2}) rotate(-90)`}" text-anchor="middle">${ylabel}</text>
+    ${ref ? svg`<g><line class="ref" x1="${m.l}" x2="${width - m.r}" y1="${Y(ref.y)}" y2="${Y(ref.y)}" stroke-dasharray="2 5" /><text class="tick" x="${width - m.r}" y="${Y(ref.y) - 6}" text-anchor="end">${ref.label}</text></g>` : ""}
+    ${series.map(s => svg`<path class="${s.cls}" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="${s.dash ?? ""}" d="${"M" + s.points.map(p => X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1)).join("L")}" />`)}
+  </svg>`;
+  return html`<figure class="chart">${chart}${legend(series)}</figure>`;
+}
+```
+
+```{ojs}
+//| echo: false
+columnChart = function(bars, {width = 480, height = 300, xlabel = "", ylabel = "", ymax = 1, pct = true, label = ""} = {}) {
+  const m = {t: 14, r: 14, b: 44, l: 56};
+  const iw = width - m.l - m.r, ih = height - m.t - m.b;
+  const n = bars.length, bw = iw / n;
+  const Y = v => m.t + ih - v / ymax * ih;
+  const fmt = v => pct ? Math.round(v * 100) + "%" : String(v);
+  const yt = [0, 1, 2, 3, 4].map(i => i * ymax / 4);
+  const every = n > 14 ? 5 : 1;
+  return html`<figure class="chart">${svg`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}" style="width:100%;height:auto">
+    ${yt.map(v => svg`<g><line class="grid" x1="${m.l}" x2="${width - m.r}" y1="${Y(v)}" y2="${Y(v)}" /><text class="tick" x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text></g>`)}
+    ${bars.map((b, i) => svg`<g><rect class="${b.cls}" x="${m.l + i * bw + bw * 0.12}" width="${bw * 0.76}" y="${Y(b.y)}" height="${Math.max(0, m.t + ih - Y(b.y))}" />${i % every === 0 ? svg`<text class="tick" x="${m.l + i * bw + bw / 2}" y="${height - m.b + 18}" text-anchor="middle">${b.x}</text>` : ""}</g>`)}
+    <text class="axis" x="${m.l + iw / 2}" y="${height - 6}" text-anchor="middle">${xlabel}</text>
+    <text class="axis" transform="${`translate(14 ${m.t + ih / 2}) rotate(-90)`}" text-anchor="middle">${ylabel}</text>
+  </svg>`}</figure>`;
+}
+```
+
+```{ojs}
+//| echo: false
+barRows = function(items, {width = 480, label = ""} = {}) {
+  const rowH = 44, lw = 140, m = {t: 6, r: 60, b: 6};
+  const height = m.t + m.b + items.length * rowH;
+  const iw = width - lw - m.r;
+  return html`<figure class="chart">${svg`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}" style="width:100%;height:auto">
+    ${items.map((d, i) => svg`<g><text class="axis" x="${lw - 10}" y="${m.t + i * rowH + 27}" text-anchor="end">${d.name}</text>
+      <rect class="track" x="${lw}" y="${m.t + i * rowH + 8}" width="${iw}" height="26" rx="4" />
+      <rect class="${d.cls}" x="${lw}" y="${m.t + i * rowH + 8}" width="${Math.max(1, d.value * iw)}" height="26" rx="4" />
+      <text class="val" x="${lw + iw + 8}" y="${m.t + i * rowH + 27}">${(d.value * 100).toFixed(1).replace(".", ",")}%</text></g>`)}
+  </svg>`}</figure>`;
+}
+```
+

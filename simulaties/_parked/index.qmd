@@ -1,0 +1,24 @@
+---
+title: "Simulaties: speel met rekenmodellen"
+description: "Drie rekenmodellen om mee te spelen, met verzonnen getallen: het bierspel, Hijack the Town en de stopregel. MAIT (Making AI Trustworthy)."
+---
+
+<p class="kicker">Simulaties · rekenen met verzonnen getallen</p>
+
+<p class="lead">Drie kleine rekenmodellen. Je schuift, je ziet meteen wat er verandert, en je leert iets over hoe AI en mensen samen dingen kunnen laten misgaan.</p>
+
+<p class="en">In English: three small toy models you can play with. Slide, watch, and learn how people and AI can make things go wrong together.</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+<div class="simcards">
+<a href="bierspel.html"><strong>1. Het bierspel</strong><span>Een kleine stijging in de vraag wordt een golf. Speel met vertraging en overreactie. (Sterman, 1989)</span></a>
+<a href="hijack-the-town.html"><strong>2. Hijack the Town</strong><span>Eén kwaadaardig bericht aan het burgerloket. Hoe vaak lekt er een bestand of gaat er een betaling uit, en wat helpt opmerken?</span></a>
+<a href="stopregel.html"><strong>3. De stopregel</strong><span>Komen er genoeg vragen in zes avonden? Zo niet, dan stoppen we of sluiten we aan bij een bestaande hub.</span></a>
+</div>
+
+## Hoe het werkt
+
+De berekeningen zijn vooraf gedaan met R en staan op elke pagina onder "R-code bekijken". Je kunt ze zelf opnieuw draaien. De schuiven werken in je eigen browser, zonder iets van anderen te laden.
+
+[Terug naar de website](/mait/){.btn}

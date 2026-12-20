@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+const sims = [
+  { id: 'hijack-the-town', title: 'Hijack the Town', en: 'One message, a town desk and a chain of AI helpers.',
+    text: 'AI doet het werk aan het burgerloket. Jij bent de hacker met één gewoon bericht. Hoe ver komt het? Je schuift aan de kans dat een AI de verstopte opdracht volgt en aan de kans dat het verdedigende team het ziet, en je ziet hoe vaak er een bestand lekt of een betaling uitgaat.' },
+  { id: 'logistics-hub', title: 'The Logistics Hub', en: 'One delay or one attack, and the whole chain wobbles.',
+    text: 'AI plant de containers en het geautomatiseerde transport. Eén vertraging of één aanval, en je ziet de golf door de keten gaan. Het werkt als het bierspel: een kleine schok wordt groter naarmate elke schakel iets te sterk bijstuurt.' },
+  { id: 'truck-factory', title: 'The Truck Factory', en: 'What happens when the AI decides wrong, or someone changes its orders?',
+    text: 'AI stuurt de productie van vrachtwagens aan. Wat gebeurt er als het een verkeerde keuze maakt, of als iemand zijn opdrachten verandert? Je speelt met hoe vaak mensen controleren, en ziet wat een late of vroege vangst kost.' },
+];
+---
+<Base title="Simulaties" description="MAIT (Making AI Trustworthy): drie simulaties om mee te spelen met verzonnen getallen: Hijack the Town, The Logistics Hub en The Truck Factory. Binnenkort te spelen.">
+  <p class="kicker">Simulaties · binnenkort te spelen</p>
+  <h1>Simulaties: speel met AI die het mis kan doen</h1>
+  <p class="lead">Drie kleine werelden waarin AI het werk doet. Jij schuift, kijkt wat er gebeurt en leert hoe het misgaat, zonder dat iemand echt last heeft.</p>
+  <p class="en" lang="en">In English: three small worlds where AI does the work. You slide, watch what happens and learn how it goes wrong, without anyone getting hurt. Coming soon.</p>
+
+  <div class="toy">Dit worden rekenmodellen om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small lang="en">These will be toy models with made-up numbers. They are not measurement results.</small></div>
+
+  <h2>De drie scenario’s</h2>
+  <div class="cards">
+    {sims.map(s => (
+      <div class="card" id={s.id}>
+        <h3>{s.title} <span class="pill">Binnenkort te spelen</span></h3>
+        <p>{s.text}</p>
+        <p class="en" lang="en">{s.en}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2>Hoe het wordt</h2>
+  <ul>
+    <li><strong>Leren:</strong> je ziet hoe AI en mensen samen dingen kunnen laten misgaan, in één scherm.</li>
+    <li><strong>Spelen:</strong> schuiven, kijken, nog eens proberen.</li>
+    <li><strong>Doen:</strong> de R-code staat erbij, je kunt alles zelf opnieuw draaien en controleren.</li>
+  </ul>
+  <p>De berekeningen doen we vooraf in R. De schuiven draaien in je eigen browser, zonder iets van anderen te laden.</p>
+  <p>Meer over de scenario’s lees je bij <a href={url('wat-we-doen/#1-simulaties')}>Wat we doen</a>. Wil je meebouwen? Kijk bij <a href={url('doe-mee/#vrijwilligers')}>Doe mee</a>.</p>
+</Base>

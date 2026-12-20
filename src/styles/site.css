@@ -96,3 +96,8 @@ sup.cite a{text-decoration:none;padding:0 .08em}
 .expl{font-size:1.05rem;margin:.2rem 0 1.2rem}
 .wordmark .big b{color:var(--ink)}
 .wordmark .big b:nth-child(2){color:var(--accent)}
+.tagline,.en{color:var(--muted)}
+.en{font-size:.95rem;font-style:italic}
+.toy{border:2px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1.2rem 0;font-weight:600}
+.toy small{display:block;font-weight:400;color:var(--muted);margin-top:.2rem}
+.card h3 .pill{margin-left:.4rem;vertical-align:middle}

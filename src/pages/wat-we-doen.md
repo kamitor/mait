@@ -29,6 +29,8 @@ Alle mensen en bestanden in de simulaties zijn verzonnen. Niemand kan er echt la
 
 Later kunnen we de simulaties koppelen. Dan kan een aanval op de ene plek zich verspreiden naar de andere.
 
+Op de pagina [Simulaties](../simulaties/) werken we aan rekenmodellen om met deze drie scenario’s te spelen. Ze zijn binnenkort te spelen.
+
 ## 2. Spellen waarin mensen beslissen
 
 In de simulaties doet AI het werk. In de spellen moeten mensen kiezen. Spelers spelen scenario’s waarin het misgaat, zoals in het bierspel: daarin runnen spelers een keten en maken hun eigen keuzes de problemen groter.

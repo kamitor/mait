@@ -1,0 +1,108 @@
+---
+title: "Hijack the Town: één bericht, vier AI-assistenten"
+description: "Een rekenmodel om mee te spelen: hoe vaak lekt er een bestand of gaat er een betaling uit als één kwaadaardig bericht door verbonden AI-agents gaat? MAIT (Making AI Trustworthy)."
+---
+
+<p class="kicker">Simulatie 2 van 3 · Simulaties</p>
+
+<p class="en">In English: one malicious message reaches a town's AI desk. How often does a file leak or a payment go out, and how much does a blue team spotting it help?</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+## Wat je hier leert
+
+In onze simulatie *Hijack the Town* doet AI het werk aan het burgerloket: adreswijzigingen, uitkeringen, betalingen. Hackers sturen een gewoon bericht en proberen een bestand te laten lekken of een betaling uit te lokken. Alle mensen en bestanden zijn verzonnen.
+
+Dit rekenmodeltje laat zien waarom **verbonden** AI-agents extra aandacht vragen: een verstopte instructie hoeft maar één agent te overtuigen om door te schuiven naar de volgende. En het laat zien wat **opmerken** doet. Het is geen meting van echte systemen.
+
+## Het model in drie zinnen
+
+Het bericht komt binnen bij agent 1 (het loket). Elke agent volgt de verstopte instructie met een kans, en geeft hem dan door aan de volgende. Na elke stap kan het blauwe team (de verdedigers) het opmerken en stoppen. Agent 2 heeft toegang tot bestanden; de laatste agent kan betalingen doen.
+
+<div class="tryit"><b>Probeer dit:</b> zet de kans dat een agent volgt op 40% en het opmerken op 0%. Schuif het opmerken dan stap voor stap omhoog.</div>
+
+```{r}
+#| label: model
+# Monte Carlo, 10.000 keer per instelling, met vaste seed (2026) zodat je dezelfde cijfers krijgt.
+# Eén set toevalsgetallen wordt hergebruikt voor alle instellingen,
+# zodat de lijnen vloeiend lopen en alleen de instellingen verschillen.
+set.seed(2026)
+runs <- 10000; max_n <- 6
+u_follow <- matrix(runif(runs * max_n), runs, max_n)
+u_spot   <- matrix(runif(runs * max_n), runs, max_n)
+
+hijack <- function(n, p, d) {
+  alive <- rep(TRUE, runs)       # bericht nog niet gestopt
+  leak <- pay <- caught <- rep(FALSE, runs)
+  for (k in seq_len(n)) {
+    follows <- alive & (u_follow[, k] < p)            # agent k volgt de instructie
+    alive   <- follows                                # volgt hij niet, dan stopt het hier
+    if (k == 2) leak <- follows                       # agent 2 heeft toegang tot bestanden
+    if (k == n) pay  <- follows                       # laatste agent kan betalen
+    spotted <- follows & (u_spot[, k] < d)            # blauw team ziet het na deze stap
+    caught  <- caught | spotted
+    alive   <- alive & !spotted
+  }
+  c(leak = mean(leak), pay = mean(pay), caught = mean(caught))
+}
+
+grid <- expand.grid(n = 3:6, p = seq(5, 95, 5), d = seq(0, 60, 10))
+res <- t(mapply(function(n, p, d) hijack(n, p / 100, d / 100), grid$n, grid$p, grid$d))
+hj <- data.frame(grid, round(res, 4))
+ojs_define(hj = hj)
+```
+
+{{< include _helpers.qmd >}}
+
+::: {.controls}
+```{ojs}
+//| echo: false
+viewof n = slider("Aantal verbonden AI-agents", {min: 3, max: 6, step: 1, value: 4})
+```
+
+```{ojs}
+//| echo: false
+viewof p = slider("Kans dat een agent de verstopte instructie volgt", {min: 5, max: 95, step: 5, value: 40, suffix: "%"})
+```
+
+```{ojs}
+//| echo: false
+viewof d = slider("Kans dat het blauwe team het per stap opmerkt", {min: 0, max: 60, step: 10, value: 20, suffix: "%"})
+```
+:::
+
+```{ojs}
+//| echo: false
+all = transpose(hj)
+cur = all.find(r => r.n === n && r.p === p && r.d === d)
+base = all.find(r => r.n === n && r.p === p && r.d === 0)
+barRows([
+  {name: "Bestand lekt", value: cur.leak, cls: "warn"},
+  {name: "Betaling gaat uit", value: cur.pay, cls: "bad"},
+  {name: "Opgemerkt", value: cur.caught, cls: "good"}
+], {label: `Uit 10.000 runs: bestand lekt ${(cur.leak*100).toFixed(1)}%, betaling gaat uit ${(cur.pay*100).toFixed(1)}%, opgemerkt ${(cur.caught*100).toFixed(1)}%.`})
+```
+
+```{ojs}
+//| echo: false
+html`<p class="readout">Zonder opmerken gaat er in <strong>${(base.pay * 100).toFixed(1).replace(".", ",")}%</strong> van de runs een betaling uit. Met jouw instelling is dat <strong>${(cur.pay * 100).toFixed(1).replace(".", ",")}%</strong>.</p>`
+```
+
+```{ojs}
+//| echo: false
+lineChart([
+  {name: "Betaling gaat uit", cls: "s3", points: [0, 10, 20, 30, 40, 50, 60].map(dd => ({x: dd, y: all.find(r => r.n === n && r.p === p && r.d === dd).pay * 100}))},
+  {name: "Bestand lekt", cls: "s2", dash: "8 4", points: [0, 10, 20, 30, 40, 50, 60].map(dd => ({x: dd, y: all.find(r => r.n === n && r.p === p && r.d === dd).leak * 100}))}
+], {xlabel: "kans dat het blauwe team het per stap opmerkt (%)", ylabel: "% van de runs", ymax: 100, xticks: [0, 20, 40, 60],
+    label: "Hoe vaak er een bestand lekt of een betaling uitgaat, afhankelijk van hoe vaak het blauwe team het opmerkt."})
+```
+
+## Wat zie je?
+
+Hoe meer agents achter elkaar hangen, hoe kleiner de kans dat de instructie helemaal doorkomt, tenzij elke agent hem bijna altijd volgt. Elke stap geeft het blauwe team een nieuwe kans om in te grijpen. En een agent die vaak meegaat, maakt alle schakels erna kwetsbaar.
+
+De getallen zijn verzonnen. In echt werk meten we dit met echte (maar verzonnen) loketten, en publiceren we elke uitkomst, ook de slechte.
+
+*Waarom dit bij MAIT hoort:* zo oefenen we aanvallen veilig. Bekijk ook [het bierspel](bierspel.html) of [de stopregel](stopregel.html).
+
+[Alle simulaties](index.html){.btn}

@@ -4,3 +4,6 @@ dist
 *.kdbx
 .env
 TODO-CHRIS.md
+simulaties/_site
+simulaties/.quarto
+simulaties/*_files

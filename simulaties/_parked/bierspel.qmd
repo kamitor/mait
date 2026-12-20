@@ -1,0 +1,105 @@
+---
+title: "Het bierspel: hoe een kleine bestelling een keten laat schudden"
+description: "Een rekenmodel om mee te spelen: vier schakels, een kleine stijging in de vraag, en een bestelgolf die naar de fabriek toe groter wordt. MAIT (Making AI Trustworthy)."
+---
+
+<p class="kicker">Simulatie 1 van 3 · Spellen</p>
+
+<p class="en">In English: four stages in a supply chain, one small rise in demand, and an order wave that grows towards the factory. Move the sliders and watch.</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+## Wat je hier leert
+
+In het bierspel beheren vier spelers een keten: winkel, groothandel, distributeur en fabriek. Klanten kopen een beetje meer, en elke schakel bestelt iets te veel bij de volgende. Het resultaat is een golf die naar de fabriek toe steeds groter wordt. Niemand speelt vals. Spelers maken het zelf erger.[^sterman] Zo'n spel is precies wat we bij MAIT willen doen met AI: laten zien wat er gebeurt als mensen (of AI) op elkaars bestellingen reageren. Meer over de [Spellen](/mait/wat-we-doen/#2-spellen-waarin-mensen-beslissen) lees je bij Wat we doen.
+
+[^sterman]: Sterman (1989), [Modeling managerial behavior](https://doi.org/10.1287/mnsc.35.3.321). Ook in onze [pitch](/mait/pitch/nl/#ref-sterman-1989).
+
+## Probeer het zelf
+
+<div class="tryit"><b>Probeer dit:</b> zet de vertraging op 4 en de reactie op 100%. Zet daarna de reactie op 10%. Wat gebeurt er met de fabriek?</div>
+
+```{r}
+#| label: model
+# Vier schakels: winkel (1), groothandel (2), distributeur (3), fabriek (4).
+# De klantvraag stijgt in week 6 van 100 naar 110 per week (+10%).
+# Elke schakel: ontvangt wat 'delay' weken geleden is besteld, houdt een voorraaddoel aan,
+# en bestelt = verwachte vraag + (reactie x tekort aan voorraad).
+# Fout die we bewust inbouwen: spelers negeren wat al onderweg is (de 'supply line').
+beer_run <- function(delay, reactie, weeks = 40, stages = 4) {
+  d0 <- 100; d1 <- 110; t_change <- 6
+  cust   <- ifelse(seq_len(weeks) < t_change, d0, d1)
+  target <- d0 * 2
+  S <- rep(target, stages)                   # voorraad (negatief = achterstand)
+  F <- rep(d0, stages)                       # verwachte vraag
+  pipe <- matrix(d0, nrow = delay, ncol = stages)   # bestellingen onderweg
+  orders <- matrix(NA_real_, weeks, stages)
+  for (t in seq_len(weeks)) {
+    for (i in seq_len(stages)) {
+      demand <- if (i == 1) cust[t] else orders[t, i - 1]
+      S[i] <- S[i] + pipe[1, i] - demand
+      F[i] <- F[i] + 0.3 * (demand - F[i])   # verwachting schuift 30% mee
+      o <- max(0, F[i] + reactie * (target - S[i]))
+      orders[t, i] <- o
+      pipe[, i] <- c(pipe[-1, i], o)
+    }
+  }
+  orders
+}
+
+grid <- expand.grid(delay = 1:4, reactie_pct = seq(10, 100, 10))
+beer <- do.call(rbind, lapply(seq_len(nrow(grid)), function(k) {
+  o <- beer_run(grid$delay[k], grid$reactie_pct[k] / 100)
+  data.frame(delay = grid$delay[k], reactie = grid$reactie_pct[k],
+             week = rep(1:40, 4), stage = rep(1:4, each = 40),
+             orders = round(as.vector(o), 1))
+}))
+ojs_define(beer = beer)
+```
+
+{{< include _helpers.qmd >}}
+
+::: {.controls}
+```{ojs}
+//| echo: false
+viewof delay = slider("Vertraging tussen bestellen en ontvangen (weken)", {min: 1, max: 4, step: 1, value: 3})
+```
+
+```{ojs}
+//| echo: false
+viewof reactie = slider("Hoe sterk spelers op hun voorraad reageren", {min: 10, max: 100, step: 10, value: 60, suffix: "%"})
+```
+:::
+
+```{ojs}
+//| echo: false
+rows = transpose(beer).filter(d => d.delay === delay && d.reactie === reactie)
+names = ["Winkel", "Groothandel", "Distributeur", "Fabriek"]
+dashes = ["", "8 4", "2 4", "12 4 2 4"]
+series = [0, 1, 2, 3].map(i => ({
+  name: names[i], cls: "s" + i, dash: dashes[i],
+  points: rows.filter(d => d.stage === i + 1).map(d => ({x: d.week, y: d.orders}))
+}))
+peak = Math.max(...rows.filter(d => d.stage === 4).map(d => d.orders))
+peakShop = Math.max(...rows.filter(d => d.stage === 1).map(d => d.orders))
+lineChart(series, {
+  xlabel: "week", ylabel: "bestellingen per week", xticks: [1, 10, 20, 30, 40],
+  ref: {y: 110, label: "klantvraag na week 6: 110"},
+  label: "Bestellingen per schakel per week. De fabriek bestelt het meest wanneer de vertraging en de reactie groot zijn."
+})
+```
+
+```{ojs}
+//| echo: false
+html`<p class="readout">De klant vroeg <strong>10% meer</strong> (100 → 110). De winkel bestelt op het hoogtepunt <strong>${Math.round(peakShop)}</strong> per week; de fabriek bestelt op het hoogtepunt <strong>${Math.round(peak)}</strong>, dat is <strong>${Math.round((peak - 100) / 100 * 100)}% meer</strong> dan voor de stijging.</p>`
+```
+
+## Wat zie je?
+
+Met een korte vertraging en rustige spelers blijft het klein. Met een lange vertraging en sterke reacties schudt de hele keten, en schudt de fabriek het hardst. Dat komt niet door één foute speler, maar doordat iedereen een beetje te veel bijsturen op wat hij ziet en niet op wat al onderweg is.
+
+De getallen zijn verzonnen en het model is bewust simpel. Het laat een patroon zien, geen voorspelling.
+
+*Waarom dit bij MAIT hoort:* AI-systemen die op elkaar reageren kunnen dit patroon ook laten zien. In onze simulaties en spellen kun je dat veilig uitproberen. Bekijk ook [de stopregel](stopregel.html) of [Hijack the Town](hijack-the-town.html).
+
+[Alle simulaties](index.html){.btn}
