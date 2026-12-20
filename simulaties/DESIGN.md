@@ -57,25 +57,27 @@ Vier schakels, van klant naar bron: terminal (1), regionale hub (2), distributie
 
 ### Variabelen
 
-| Naam | Betekenis | Bereik | Standaard |
+| Naam | Betekenis | Waarden (schuif) | Standaard |
 |---|---|---|---|
-| `L` | transportvertraging per schakel (weken) | 1 tot 4 | 2 |
-| `r` | hoe snel de AI-planner zijn verwachting bijstelt | 0,1 tot 1 | 0,3 |
-| `a` | hoe sterk elke schakel voorraadtekort corrigeert (overreactie) | 0,1 tot 1 | 0,5 |
-| `schok` | soort schok: "vertraging" (één schakel levert X weken niets) of "aanval" (die schakel valt uit en levert daarna een achterstand in één keer) | 2 keuzes | vertraging |
-| `node` | welke schakel wordt geraakt | 1 tot 4 | 3 |
-| `duur` | hoe lang de schok duurt (weken) | 1 tot 6 | 3 |
+| `L` | transporttijd tussen schakels (weken) | 1 tot 4 | 2 |
+| `r` | hoe snel de planner zijn verwachting bijstelt | 20%, 50%, 80% | 50% |
+| `a` | hoe sterk een schakel een voorraadtekort corrigeert | 10% tot 50% | 20% |
+| `type` | "vertraging" of "aanval" | 2 keuzes | vertraging |
+| `node` | geraakte schakel (1 = terminal, 4 = haven) | 1 tot 4 | 3 |
+| `duur` | weken dat die schakel niets kan versturen, vanaf week 5 | 1 tot 6 | 3 |
+
+Vaste getallen: klantvraag 100 per week, doelvoorraad 300, maximaal 500 bestellen per week (verzonnen grens), pijplijngewicht 0,5, 30 weken.
 
 ### Vergelijkingen (per week t en schakel i)
-- vraag `D_i,t` = bestelling van schakel i−1 (voor i=1: klantvraag, constant 100/week)
-- voorraad `S_i,t = S_i,t−1 + aankomst_i,t − D_i,t` (negatief = achterstand)
+- vraag `D_i,t` = bestelling van schakel i−1 in week t−1 (voor i=1: klantvraag 100)
+- voorraad `S` en achterstand `B`: `S += aankomst`; `uit = min(S, D + B)`; `S -= uit`; `B = D + B − uit`. De schakel kan dus niet meer versturen dan hij heeft.
 - verwachting `F_i,t = F_i,t−1 + r·(D_i,t − F_i,t−1)`
-- bestelling `O_i,t = max(0, F_i,t + a·(S* − S_i,t))`, doelvoorraad `S* = 200`
-- aankomst: `O_i,t−L`, behalve tijdens de schok bij `node`: dan 0; bij "aanval" komt de gemiste hoeveelheid in de eerste week na afloop in één keer.
-- schakel i negeert wat al onderweg is (de klassieke fout).
+- tekort `= doel − (S − B) − 0,5·(onderweg − L·100)`: de planner houdt maar half rekening met wat al onderweg is (de fout uit het bierspel)
+- bestelling `O_i,t = min(500, max(0, F_i,t + a·tekort))`; wat schakel i verstuurt komt `L` weken later aan bij schakel i−1.
+- schok bij `node` in de weken `duur` vanaf week 5: `uit = 0`. Bij "vertraging" blijft de vraag als achterstand wachten en gaat daarna alsnog weg. Bij "aanval" gaat de vraag in die weken verloren (`B = 0`).
 
 ### Uitvoer
-Bestellingen per schakel per week (4 lijnen), piek per schakel, aantal weken tot de keten weer rustig is (binnen 5% van 100), maximale achterstand.
+Bestellingen per schakel per week (4 lijnen), piek bij terminal en haven, week waarna de keten rustig blijft (binnen 5% van 100), maximale achterstand van de klant.
 
 ### Aannames
 Eén product; leveranciers kunnen altijd leveren behalve tijdens de schok; geen capaciteitsgrens; vraag constant.
@@ -121,7 +123,7 @@ Echte foutenpercentages of kosten; of mensen echt zo controleren; interactie met
 
 ## Wat we eerst controleren (tests)
 1. **Hijack:** `p=0` geeft 0 lek en 0 betaling; `d=0` geeft `P(lek)=p²` en `P(betaling)=p^n` binnen de steekproeffout; meer `d` geeft nooit meer lek of betaling (common random numbers maken dit exact).
-2. **Logistics:** `a=0` en geen schok: bestellingen blijven 100 in alle schakels; met schok en `a>0` is de piek stroomopwaarts minstens zo groot als stroomafwaarts (amplificatie); langere `L` geeft grotere piek.
+2. **Logistics:** zonder schok blijven alle bestellingen precies 100 (ook met `a>0`); met `r=0` en `a=0` blijft het 100 ook mét schok; bij `a=0,4` groeit de piek van schakel 2 naar 4 bij elke `L` en elk schoktype; sterker bijsturen (`a`) en een langere schok geven nooit een lagere piek bij de haven; een schok bij de haven raakt schakel 1 en 2 niet; bestellingen liggen altijd tussen 0 en 500. (Bij zeer lage `a` en korte `L` is het amplificatie-effect niet gegarandeerd monotoon; dat testen we dus niet.)
 3. **Truck Factory:** `w=0` en `t=0` geeft 0 gebrekkige wagens; `c=1` en `k=1` stopt elke fout binnen een dag; kosten zijn niet-dalend in `k`.
 
 ## Open vragen voor het team

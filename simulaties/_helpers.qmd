@@ -18,6 +18,25 @@ slider = function(label, {min, max, step = 1, value, suffix = ""}) {
 
 ```{ojs}
 //| echo: false
+choice = function(label, options, {value}) {
+  const form = html`<div class="slider" role="radiogroup" aria-label="${label}"><label>${label}</label><div class="choices"></div></div>`;
+  form.value = value;
+  const box = form.querySelector(".choices");
+  options.forEach(o => {
+    const b = html`<button type="button" role="radio" aria-checked="${o.value === value}">${o.label}</button>`;
+    b.addEventListener("click", () => {
+      form.value = o.value;
+      box.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b));
+      form.dispatchEvent(new CustomEvent("input", {bubbles: true}));
+    });
+    box.append(b);
+  });
+  return form;
+}
+```
+
+```{ojs}
+//| echo: false
 legend = function(items) {
   return html`<ul class="legend">${items.map(d => html`<li><svg width="34" height="10" aria-hidden="true"><line x1="1" x2="33" y1="5" y2="5" class="${d.cls}" stroke-width="3" stroke-dasharray="${d.dash ?? ""}" /></svg> ${d.name}</li>`)}</ul>`;
 }

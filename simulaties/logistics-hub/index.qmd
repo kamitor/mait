@@ -1,0 +1,109 @@
+---
+title: "The Logistics Hub: één schok, vier schakels"
+description: "MAIT (Making AI Trustworthy): probeer AI uit voordat je er je hele leven aan vastzit. Een rekenmodel om mee te spelen, met verzonnen getallen: wat doet één vertraging of aanval met een keten van AI-planners?"
+---
+
+<p class="kicker">Simulatie 2 van 3 · The Logistics Hub</p>
+
+<p class="en">In English: AI plans containers and automated transport. One delay or one attack hits one link of the chain. Slide and watch the wobble grow as it travels.</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+## Eén haperende schakel
+
+In onze simulatie *The Logistics Hub* plant AI de containers en het geautomatiseerde transport van vier schakels: terminal, regionale hub, distributiecentrum en haven. De klant vraagt elke week precies 100 containers. Dan haperen de containers bij één schakel. Wat gebeurt er met de andere drie?
+
+- **Leren:** een kleine schok wordt groter naarmate je verder van de klant komt. Dat is het bierspel (Sterman, 1989). Niemand speelt vals. Iedereen stuurt gewoon een beetje te hard bij.
+- **Spelen:** kies waar het misgaat en hoe lang. Schuif dan aan het bijsturen.
+- **Doen:** de R-code staat onder "R-code bekijken". Draai hem zelf en verander een getal.
+
+## Het model in zes regels
+
+1. Vier schakels, van klant naar bron: 1 terminal, 2 hub, 3 distributiecentrum, 4 haven. De haven haalt bij een bron die altijd kan leveren.
+2. Elke schakel verwacht een vraag van 100 per week en past die verwachting langzaam aan.
+3. Elke schakel wil een voorraad van 300. Is er een tekort, dan bestelt hij extra, naar keuze sterk of zacht.
+4. De schakel houdt maar half rekening met wat al onderweg is. Dat is de fout uit het bierspel.
+5. Bij de geraakte schakel gaat vanaf week 5 niets meer de deur uit. Bij een **vertraging** wacht de vraag, en gaat het daarna alsnog weg. Bij een **aanval** gaat de vraag in die weken verloren.
+6. Niemand kan meer dan 500 per week bestellen (verzonnen grens).
+
+<div class="tryit"><b>Probeer dit:</b> kies schakel 3, een vertraging van 3 weken en bijsturen 20%. Zet het bijsturen dan op 40% en kijk naar de haven. Probeer daarna de aanval.</div>
+
+```{r}
+#| label: model
+#| file: ../R/logistics.R
+```
+
+```{r}
+#| label: export
+#| echo: false
+ojs_define(cfg = cfg[, c("L", "r", "a", "type", "node", "duur", "piek1", "piek4", "dal", "rustig", "achterstand", "id")])
+ojs_define(orders = orders)
+```
+
+{{< include ../_helpers.qmd >}}
+
+::: {.controls}
+```{ojs}
+//| echo: false
+viewof soort = choice("Wat gebeurt er", [{label: "Vertraging", value: "vertraging"}, {label: "Aanval", value: "aanval"}], {value: "vertraging"})
+```
+
+```{ojs}
+//| echo: false
+viewof node = slider("Welke schakel (1 = terminal, 4 = haven)", {min: 1, max: 4, step: 1, value: 3})
+```
+
+```{ojs}
+//| echo: false
+viewof duur = slider("Hoeveel weken", {min: 1, max: 6, step: 1, value: 3})
+```
+
+```{ojs}
+//| echo: false
+viewof L = slider("Transporttijd tussen schakels (weken)", {min: 1, max: 4, step: 1, value: 2})
+```
+
+```{ojs}
+//| echo: false
+viewof r = slider("Hoe snel de AI-planner zijn verwachting bijstelt", {min: 20, max: 80, step: 30, value: 50, suffix: "%"})
+```
+
+```{ojs}
+//| echo: false
+viewof a = slider("Hoe sterk een schakel een tekort bijstuurt", {min: 10, max: 50, step: 10, value: 20, suffix: "%"})
+```
+:::
+
+```{ojs}
+//| echo: false
+rows = transpose(cfg)
+row = rows.find(x => x.L === L && Math.round(x.r * 100) === r && Math.round(x.a * 100) === a && x.type === soort && x.node === node && x.duur === duur)
+series = [0, 1, 2, 3].map(i => Array.from({length: 30}, (_, w) => ({x: w + 1, y: orders[row.id][i * 30 + w]})))
+names = ["1 Terminal", "2 Regionale hub", "3 Distributiecentrum", "4 Haven"]
+lineChart(series.map((pts, i) => ({name: names[i], cls: "s" + i, dash: ["", "8 4", "2 4", "12 4 2 4"][i], points: pts})),
+  {xlabel: "week", ylabel: "bestellingen per week", ymax: Math.max(200, Math.ceil(Math.max(...series.flat().map(d => d.y)) * 1.1 / 50) * 50), xticks: [1, 5, 10, 15, 20, 25, 30], ref: {y: 100, label: "normaal: 100"},
+   label: `Bestellingen per schakel per week. Hoogste bij de terminal ${row.piek1}, bij de haven ${row.piek4}.`})
+```
+
+```{ojs}
+//| echo: false
+html`<p class="readout">De terminal bestelt hooguit <strong>${row.piek1}</strong> per week, de haven <strong>${row.piek4}</strong>. ${row.piek4 >= 500 ? "De haven zit aan de grens van 500." : ""} ${row.dal < 90 ? `Ergens bestelt een schakel maar <strong>${row.dal}</strong>: hij zit vol en wacht.` : ""} ${row.rustig > 30 ? "Binnen 30 weken is het nog niet rustig." : (row.rustig <= 1 ? "De keten blijft rustig." : `Na week <strong>${row.rustig}</strong> is de keten weer rustig.`)} ${row.achterstand > 0 ? `De klant wacht op zijn hoogst op <strong>${row.achterstand}</strong> containers.` : "De klant merkt niets."}</p>`
+```
+
+## Wat zie je?
+
+De lijn van de haven gaat vaak veel hoger dan die van de terminal, ook al vroeg de klant nooit iets anders. Elke schakel kijkt naar de bestellingen van de schakel voor hem en stuurt dan een beetje extra bij. Dat telt op naar de bron. Stuur je zachter bij, dan blijft de golf klein. Duurt de schok langer, dan wordt hij groter. Een aanval is vaak erger dan een vertraging: de verloren vraag komt niet terug, dus de schakels hierna blijven ernaar zoeken.
+
+De getallen zijn verzonnen. Het is een rekenmodel, geen meting. In de echte simulatie testen we met (verzonnen) containers en echte AI-planners, en publiceren we elke uitkomst, ook de slechte.
+
+## Wat dit niet kan vertellen
+
+- Hoe echte havens of echte AI-planners zich gedragen. Wij laten alle schakels dezelfde regel volgen.
+- Of AI de fout uit het bierspel maakt, of juist beter plant. Dat is precies wat we later echt willen testen.
+- Wat het echt kost.
+
+Bron: Sterman (1989), [Modeling managerial behavior](https://doi.org/10.1287/mnsc.35.3.321), ook in onze <a href="/mait/pitch/nl/#ref-sterman-1989">pitch</a>. Het volledige ontwerp staat in [DESIGN.md](https://github.com/kamitor/mait/blob/main/simulaties/DESIGN.md).
+
+*Waarom dit bij MAIT hoort:* zo zien we hoe kleine fouten groeien, vóór ze echt gebeuren. Bekijk ook <a href="/mait/simulaties/hijack-the-town/">Hijack the Town</a> of <a href="/mait/simulaties/truck-factory/">The Truck Factory</a>.
+
+<p><a class="btn" href="/mait/simulaties/">Alle simulaties</a></p>

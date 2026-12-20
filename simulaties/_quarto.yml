@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - hijack-the-town/index.qmd
+    - logistics-hub/index.qmd
 lang: nl
 execute:
   echo: true
