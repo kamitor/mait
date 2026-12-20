@@ -1,0 +1,99 @@
+---
+title: "The Truck Factory: wie let er op de AI?"
+description: "MAIT (Making AI Trustworthy): probeer AI uit voordat je er je hele leven aan vastzit. Een rekenmodel om mee te spelen, met verzonnen getallen: wat kost een fout van een AI die vrachtwagens bouwt, en wat scheelt vaker controleren?"
+---
+
+<p class="kicker">Simulatie 3 van 3 · The Truck Factory</p>
+
+<p class="en">In English: an AI runs a truck factory. It sometimes decides wrong, or someone changes its orders. A human checks every few days. How often should they look?</p>
+
+<div class="toy">Dit is een rekenmodel om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small>This is a toy model with made-up numbers. These are not measurement results.</small></div>
+
+## Wie let er op de AI?
+
+In onze simulatie *The Truck Factory* stuurt AI de productie van vrachtwagens aan. Soms beslist het verkeerd. En soms verandert iemand zijn opdrachten, per ongeluk of met kwade bedoelingen. Dan maakt de AI veel vaker fouten, zonder dat het zelf merkt dat er iets mis is. Een mens kijkt om de zoveel dagen mee.
+
+- **Leren:** een fout die lang blijft liggen wordt duur. Vaker kijken kost zelf ook tijd. Ergens zit een slimme tussenweg.
+- **Spelen:** schuif aan hoe vaak de AI fout zit, hoe vaak iemand de opdrachten verandert en hoe vaak een mens kijkt.
+- **Doen:** de R-code staat onder "R-code bekijken". Draai hem zelf en verander een getal.
+
+## Het model in zes regels
+
+1. We volgen de fabriek 60 werkdagen en herhalen dat 2.000 keer, met vaste toevalsgetallen.
+2. Elke dag beslist de AI met een kleine kans verkeerd. Dan zijn er 20 vrachtwagens met een gebrek.
+3. Elke dag kan iemand de opdrachten van de AI veranderen. Daarna is de kans op een foute beslissing 60% per dag, tot iemand het vindt.
+4. Om de zoveel dagen kijkt een mens mee. Die vindt een probleem met een kans, bijvoorbeeld 80%.
+5. Een vondst stopt de band 2 dagen en herstelt de opdrachten. Elke gebrekkige wagen wordt nagewerkt, en hoe langer hij lag, hoe duurder.
+6. Kosten staan in verzonnen punten, geen euro's: nawerk 1 punt per wagen en per dag dat hij lag, stilstand 50 per dag, een controle zelf 3.
+
+<div class="tryit"><b>Probeer dit:</b> laat de AI 2% van de dagen fout zitten, een verandering op 1% en een controle elke 5 dagen. Zet het controleren dan op elke 15 dagen. Zet het daarna op elke dag. Kijk naar de staaf van je keuze: waar is het goedkoopst?</div>
+
+```{r}
+#| label: model
+#| file: ../R/truckfactory.R
+```
+
+```{r}
+#| label: export
+#| echo: false
+ojs_define(tf = tf)
+```
+
+{{< include ../_helpers.qmd >}}
+
+::: {.controls}
+```{ojs}
+//| echo: false
+viewof w = slider("Hoe vaak de AI per dag verkeerd beslist", {min: 0, max: 8, step: 1, value: 2, suffix: "%"})
+```
+
+```{ojs}
+//| echo: false
+viewof t = slider("Hoe vaak iemand per dag de opdrachten verandert", {min: 0, max: 5, step: 1, value: 1, suffix: "%"})
+```
+
+```{ojs}
+//| echo: false
+viewof k = slider("Een mens controleert om de … dagen", {min: 1, max: 15, step: 1, value: 5})
+```
+
+```{ojs}
+//| echo: false
+viewof c = slider("Hoe vaak een controle het probleem vindt", {min: 50, max: 100, step: 10, value: 80, suffix: "%"})
+```
+:::
+
+```{ojs}
+//| echo: false
+all = transpose(tf)
+cur = all.find(r => r.w === w && r.t === t && r.k === k && r.c === c)
+bars = all.filter(r => r.w === w && r.t === t && r.c === c).map(r => ({x: r.k, y: r.cost, cls: r.k === k ? "warn" : "good"}))
+columnChart(bars, {xlabel: "controle om de … dagen (oranje = jouw keuze)", ylabel: "kosten in punten", pct: false,
+  ymax: Math.max(50, Math.ceil(Math.max(...bars.map(b => b.y)) / 100) * 100),
+  label: `Gemiddelde kosten in 60 dagen per controle-interval. Bij jouw keuze (elke ${k} dagen): ${Math.round(cur.cost)} punten.`})
+```
+
+```{ojs}
+//| echo: false
+nl = v => v.toLocaleString("nl-NL", {maximumFractionDigits: 0})
+best = bars.reduce((m, b) => b.y < m.y ? b : m)
+html`<p class="readout">In 60 dagen maakt de fabriek gemiddeld <strong>${nl(cur.defects)}</strong> gebrekkige wagens. De band staat <strong>${nl(cur.stops)}</strong> dagen stil. De kosten zijn <strong>${nl(cur.cost)}</strong> punten. ${cur.open > 0.005 ? `In <strong>${nl(cur.open * 100)}%</strong> van de runs is er aan het eind nog een onopgemerkt probleem.` : "Aan het eind is er bijna nooit een onopgemerkt probleem."} ${w === 0 && t === 0 ? "Zonder fouten en veranderingen is controleren overbodig." : `Het goedkoopst is controleren om de <strong>${best.x}</strong> dagen (${nl(best.y)} punten).`} ${cur.early >= 0 && cur.late >= 0 ? `Een probleem dat binnen 5 dagen wordt gevonden kost gemiddeld <strong>${nl(cur.early)}</strong> punten, een dat later wordt gevonden <strong>${nl(cur.late)}</strong>.` : ""}</p>`
+```
+
+## Wat zie je?
+
+Een fout die lang blijft liggen wordt duur, omdat de AI de hele tijd door dezelfde fout maakt. Daarom is een late vangst veel duurder dan een vroege. Maar controleren kost zelf ook tijd, dus elke dag kijken is niet altijd het goedkoopst. Verander je de opdrachten (de tweede schuif), dan gaan de fouten snel omhoog, tenzij iemand er snel bij is. Bij een controle die maar de helft van de problemen ziet, blijven fouten langer liggen.
+
+De getallen zijn verzonnen. Het is een rekenmodel, geen meting. In de echte simulatie bouwen we een (verzonnen) fabriek met echte AI en publiceren we elke uitkomst, ook de slechte.
+
+## Wat dit niet kan vertellen
+
+- Hoe vaak echte AI-systemen verkeerde keuzes maken, of wat dat echt kost.
+- Of mensen echt zo controleren. Een echte controleur wordt moe of slaat iets over.
+- Wat er gebeurt als meerdere productielijnen samenhangen.
+
+Het volledige ontwerp staat in [DESIGN.md](https://github.com/kamitor/mait/blob/main/simulaties/DESIGN.md).
+
+*Waarom dit bij MAIT hoort:* wie let er op de AI, en hoe snel? Bekijk ook <a href="/mait/simulaties/hijack-the-town/">Hijack the Town</a> of <a href="/mait/simulaties/logistics-hub/">The Logistics Hub</a>.
+
+<p><a class="btn" href="/mait/simulaties/">Alle simulaties</a></p>

@@ -12,19 +12,19 @@ const sims = [
     text: 'AI stuurt de productie van vrachtwagens aan. Wat gebeurt er als het een verkeerde keuze maakt, of als iemand zijn opdrachten verandert? Je speelt met hoe vaak mensen controleren, en ziet wat een late of vroege vangst kost.' },
 ];
 ---
-<Base title="Simulaties" description="MAIT (Making AI Trustworthy): drie simulaties om mee te spelen met verzonnen getallen: Hijack the Town, The Logistics Hub en The Truck Factory. Binnenkort te spelen.">
-  <p class="kicker">Simulaties · binnenkort te spelen</p>
+<Base title="Simulaties" description="MAIT (Making AI Trustworthy): drie simulaties om mee te spelen met verzonnen getallen: Hijack the Town, The Logistics Hub en The Truck Factory. Speel nu.">
+  <p class="kicker">Simulaties</p>
   <h1>Simulaties: speel met AI die het mis kan doen</h1>
   <p class="lead">Drie kleine werelden waarin AI het werk doet. Jij schuift, kijkt wat er gebeurt en leert hoe het misgaat, zonder dat iemand echt last heeft.</p>
-  <p class="en" lang="en">In English: three small worlds where AI does the work. You slide, watch what happens and learn how it goes wrong, without anyone getting hurt. Coming soon.</p>
+  <p class="en" lang="en">In English: three small worlds where AI does the work. You slide, watch what happens and learn how it goes wrong, without anyone getting hurt.</p>
 
-  <div class="toy">Dit worden rekenmodellen om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small lang="en">These will be toy models with made-up numbers. They are not measurement results.</small></div>
+  <div class="toy">Dit zijn rekenmodellen om mee te spelen, met verzonnen getallen. Het zijn geen meetresultaten.<small lang="en">These are toy models with made-up numbers. They are not measurement results.</small></div>
 
   <h2>De drie scenario’s</h2>
   <div class="cards">
     {sims.map(s => (
       <div class="card" id={s.id}>
-        <h3>{s.title} <span class="pill">{built.has(s.id) ? 'Speel nu' : 'Binnenkort te spelen'}</span></h3>
+        <h3>{s.title} <span class="pill">Speel nu</span></h3>
         <p>{s.text}</p>
         <p class="en" lang="en">{s.en}</p>
         <p>{built.has(s.id) ? <a class="btn" href={url(`simulaties/${s.id}/`)}>Speel {s.title}</a> : <a href={url(`simulaties/${s.id}/`)}>Lees de schets: wat je straks kunt proberen</a>}</p>
@@ -32,7 +32,7 @@ const sims = [
     ))}
   </div>
 
-  <h2>Hoe het wordt</h2>
+  <h2>Hoe het werkt</h2>
   <ul>
     <li><strong>Leren:</strong> je ziet hoe AI en mensen samen dingen kunnen laten misgaan, in één scherm.</li>
     <li><strong>Spelen:</strong> schuiven, kijken, nog eens proberen.</li>

@@ -4,6 +4,7 @@ project:
   render:
     - hijack-the-town/index.qmd
     - logistics-hub/index.qmd
+    - truck-factory/index.qmd
 lang: nl
 execute:
   echo: true

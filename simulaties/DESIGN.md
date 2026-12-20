@@ -124,7 +124,7 @@ Echte foutenpercentages of kosten; of mensen echt zo controleren; interactie met
 ## Wat we eerst controleren (tests)
 1. **Hijack:** `p=0` geeft 0 lek en 0 betaling; `d=0` geeft `P(lek)=p²` en `P(betaling)=p^n` binnen de steekproeffout; meer `d` geeft nooit meer lek of betaling (common random numbers maken dit exact).
 2. **Logistics:** zonder schok blijven alle bestellingen precies 100 (ook met `a>0`); met `r=0` en `a=0` blijft het 100 ook mét schok; bij `a=0,4` groeit de piek van schakel 2 naar 4 bij elke `L` en elk schoktype; sterker bijsturen (`a`) en een langere schok geven nooit een lagere piek bij de haven; een schok bij de haven raakt schakel 1 en 2 niet; bestellingen liggen altijd tussen 0 en 500. (Bij zeer lage `a` en korte `L` is het amplificatie-effect niet gegarandeerd monotoon; dat testen we dus niet.)
-3. **Truck Factory:** `w=0` en `t=0` geeft 0 gebrekkige wagens; `c=1` en `k=1` stopt elke fout binnen een dag; kosten zijn niet-dalend in `k`.
+3. **Truck Factory:** `w=0` en `t=0` geeft 0 gebrekkige wagens; `c=1` en `k=1` stopt elke fout binnen een dag; kosten per vondst zijn nooit negatief; zonder fouten zijn de kosten precies het aantal controles x 3.
 
 ## Open vragen voor het team
 - Is een keten genoeg voor Hijack the Town, of willen we later een netwerk?

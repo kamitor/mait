@@ -29,7 +29,7 @@ Alle mensen en bestanden in de simulaties zijn verzonnen. Niemand kan er echt la
 
 Later kunnen we de simulaties koppelen. Dan kan een aanval op de ene plek zich verspreiden naar de andere.
 
-Op de pagina [Simulaties](../simulaties/) werken we aan rekenmodellen om met deze drie scenario’s te spelen. Ze zijn binnenkort te spelen.
+Op de pagina [Simulaties](../simulaties/) staan rekenmodellen om met deze drie scenario’s te spelen. Je kunt ze nu al spelen.
 
 ## 2. Spellen waarin mensen beslissen
 
